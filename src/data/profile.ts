@@ -339,12 +339,14 @@ export const achievements: { title: string; where: string; note: string; kind: s
   {
     title: 'Second Runners-up',
     where: 'TiE Hyderabad Entrepreneurship Summit 2025',
+    image: '/awards/tie-2025.webp',
     note: 'Represented KMIT with DrugParadigm, an AI-driven drug discovery platform.',
     kind: 'Competition',
   },
   {
     title: 'Finalist, 7th place',
     where: '2024 BITS Pilani Hackathon',
+    image: '/awards/bits-2024.webp',
     note: 'AI-assisted medical image annotation.',
     kind: 'Hackathon',
   },
