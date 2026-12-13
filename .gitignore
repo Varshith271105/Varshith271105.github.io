@@ -1,0 +1,32 @@
+node_modules
+dist
+*.local
+*.log
+.env*
+
+# private: resume and working notes
+*.pdf
+docs/
+PRODUCT.md
+3D_UI_GUIDE.md
+/*.png
+
+# local tooling
+.claude/
+.impeccable/
+.playwright-mcp/
+
+# earlier designs, kept on this machine only
+/v1.html
+/v2.html
+/v3.html
+/src/App.tsx
+/src/main.tsx
+/src/*.css
+/src/components/
+/src/hooks/
+/src/three/
+/src/v2/
+/src/v3/
+/src/v4/*
+!/src/v4/Project.tsx
