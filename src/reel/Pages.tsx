@@ -1,6 +1,58 @@
-import { achievements, builds, education, experience, facts, person, projects, skillGroups } from '../data/profile'
+import { siCplusplus, siCss, siDocker, siFastapi, siFlask, siGit, siHtml5, siJavascript, siModelcontextprotocol, siMongodb, siMysql, siOpenjdk, siPostgresql, siPython, siPytorch, siQdrant, siReact, siSqlite, siTensorflow } from 'simple-icons'
+import { achievements, builds, education, experience, facts, moreProjects, person, projects, skillGroups } from '../data/profile'
 
 const colors = ['#7a4dff', '#ff5a2c', '#00d1c1', '#ffb000']
+
+const icons: Record<string, { path: string; hex: string }> = {
+  Python: siPython, PyTorch: siPytorch, TensorFlow: siTensorflow, FastAPI: siFastapi, Flask: siFlask, Qdrant: siQdrant,
+  PostgreSQL: siPostgresql, MongoDB: siMongodb, MySQL: siMysql, SQLite: siSqlite, React: siReact, JavaScript: siJavascript,
+  'HTML / CSS': siHtml5, 'MERN stack': siMongodb, Docker: siDocker, Git: siGit, 'C / C++': siCplusplus, Java: siOpenjdk,
+  MCP: siModelcontextprotocol, 'DDP on A100 GPUs': siPytorch, CSS: siCss,
+}
+
+/** A brand mark where one exists, otherwise the first letters. */
+function Tool({ name }: { name: string }) {
+  const icon = icons[name]
+  return (
+    <li>
+      {icon ? (
+        <svg viewBox="0 0 24 24" fill={`#${icon.hex}`} aria-hidden="true">
+          <path d={icon.path} />
+        </svg>
+      ) : (
+        <b aria-hidden="true">{name.slice(0, 2)}</b>
+      )}
+      {name}
+    </li>
+  )
+}
+
+export function MoreProjects() {
+  return (
+    <details className="others">
+      <summary>Show {moreProjects.length} more projects</summary>
+      <ul>
+        {moreProjects.map((p) => (
+          <li key={p.name}>
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <p className="meta">{p.stack}</p>
+            <p className="links">
+              <a className="pill" href={p.href}>
+                Code
+              </a>
+              {p.live && (
+                <a className="pill" href={p.live}>
+                  Live site
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
 
 /** Experience and About me are read straight off the page, with nothing to open first. */
 export function Experience() {
@@ -91,21 +143,31 @@ export function About({ contact, open }: { contact: () => void; open: (slug: str
       </div>
 
       <h2>Tools I use</h2>
-      <dl className="tools">
+      <div className="tools">
         {skillGroups.map((g) => (
-          <div key={g.id}>
-            <dt>{g.title}</dt>
-            <dd>{g.skills.map((s) => s.name).join(' · ')}</dd>
-          </div>
+          <section key={g.id}>
+            <h3>{g.title}</h3>
+            <ul>
+              {g.skills.map((x) => (
+                <Tool key={x.name} name={x.name} />
+              ))}
+            </ul>
+          </section>
         ))}
-      </dl>
+      </div>
 
       <h2>Awards and publication</h2>
-      <ul className="rows">
+      <ul className="awards">
         {achievements.map((a) => (
           <li key={a.title + a.where}>
-            <strong>{a.title}</strong>
+            {a.image && (
+              <a href={a.image} target="_blank" rel="noopener">
+                <img src={a.image} alt={`Proof: ${a.title}, ${a.where}. Open full size.`} loading="lazy" />
+              </a>
+            )}
+            <h3>{a.title}</h3>
             {a.href ? <a href={a.href}>{a.where}</a> : <span>{a.where}</span>}
+            <p>{a.note}</p>
           </li>
         ))}
       </ul>

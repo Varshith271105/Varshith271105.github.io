@@ -3,7 +3,7 @@ import { person } from '../data/profile'
 import { setHash } from '../shared/history'
 import Detail from './Detail'
 import { entries, paintCovers, type Group } from './entries'
-import { About, Experience } from './Pages'
+import { About, Experience, MoreProjects } from './Pages'
 import { createSpiral } from './spiral'
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -139,7 +139,7 @@ export default function App() {
           <p className="who"><strong>{person.name}</strong><br />{person.about}</p>
           <p className="cue">Scroll or drag to spin</p>
           <button className="pill switch" onClick={() => setLayout('list')}>
-            List view
+            All projects
           </button>
           <button className="now" onClick={() => show(front)} key={front}>
             {urls[front] && <img src={urls[front]} alt="" />}
@@ -172,6 +172,7 @@ export default function App() {
               </li>
             ))}
           </ul>
+          <MoreProjects />
         </main>
       )}
 

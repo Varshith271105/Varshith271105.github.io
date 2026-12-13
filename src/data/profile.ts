@@ -259,6 +259,15 @@ export const builds = [
   { title: 'ML models', text: 'Diffusion and transformer models, trained and evaluated.', slugs: ['macro-equi-diff'] },
 ]
 
+/** Smaller work, listed after the five main projects. Descriptions follow each repository. */
+export const moreProjects: { name: string; text: string; stack: string; href: string; live?: string }[] = [
+  { name: 'Prove', text: 'Turns research notes and results into a reviewed LaTeX paper with a bibliography. Builds on google-research/paper-orchestra.', stack: 'Python · TypeScript · Redis', href: 'https://github.com/Varshith271105/prove' },
+  { name: 'Sankalan', text: 'Research paper API: search, citations, recommendations, reviewers and trends from Semantic Scholar.', stack: 'Python · FastAPI', href: 'https://github.com/Varshith271105/Sankalan' },
+  { name: 'NSS KMIT website', text: "Website of the college's National Service Scheme chapter, built with two others.", stack: 'Next.js · TypeScript', href: 'https://github.com/Varshith271105/NSS_KMIT', live: 'https://nss-kmit.vercel.app' },
+  { name: 'NSS recruitment form', text: 'Online registration for new NSS volunteers, built with one other.', stack: 'React · Vite', href: 'https://github.com/Varshith271105/NSS_recruitments' },
+  { name: 'Sparky', text: 'Prototype AI shopping assistant with chat, voice and image search.', stack: 'Next.js · JavaScript', href: 'https://github.com/Varshith271105/sparky' },
+]
+
 export const experience = [
   {
     org: 'Aiden AI',
@@ -319,7 +328,14 @@ export const education = [
   },
 ]
 
-export const achievements = [
+export const achievements: { title: string; where: string; note: string; kind: string; href?: string; image?: string }[] = [
+  {
+    title: 'Grand Finale waitlist',
+    where: 'Smart India Hackathon 2025',
+    note: 'Our team was waitlisted for the Grand Finale with VishwaChakra, a web and AR/VR platform that sizes ancient Indian astronomical instruments for any location in India.',
+    kind: 'Hackathon',
+    image: '/awards/sih-2025.webp',
+  },
   {
     title: 'Second Runners-up',
     where: 'TiE Hyderabad Entrepreneurship Summit 2025',
@@ -361,8 +377,8 @@ export const achievements = [
 
 // Static snapshot of the public GitHub profile, read 2026-12-09.
 export const githubSnapshot = {
-  asOf: '9 Dec 2026',
-  repos: 27,
+  asOf: '14 Dec 2026',
+  repos: 30,
   followers: 9,
   since: 'Aug 2024',
   languages: [

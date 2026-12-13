@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { achievements, education, experience, exploring, githubSnapshot, person, projects, skillGroups } from '../data/profile'
+import { moreProjects, achievements, education, experience, exploring, githubSnapshot, person, projects, skillGroups } from '../data/profile'
 import ContactForm from '../shared/ContactForm'
 import Project from '../v4/Project'
 import { projectOf, stations, type Station, type StationId } from './stations'
@@ -49,7 +49,7 @@ function Skills({ go }: { go: (id: StationId) => void }) {
           {githubSnapshot.repos} public repositories since {githubSnapshot.since}, as of {githubSnapshot.asOf}.
         </p>
         <ul className="repos">
-          {githubSnapshot.selected.map((r) => (
+          {[...githubSnapshot.selected, ...moreProjects.filter((p) => !githubSnapshot.selected.some((r) => r.href === p.href)).map((p) => ({ name: p.name, href: p.href, note: p.text, lang: p.stack }))].map((r) => (
             <li key={r.name}>
               <a href={r.href}>{r.name}</a> {r.note} <span className="meta">{r.lang}</span>
             </li>
