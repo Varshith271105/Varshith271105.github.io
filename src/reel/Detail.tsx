@@ -11,9 +11,9 @@ function Stage({ e }: { e: Entry }) {
   const project = projects.find((p) => p.slug === e.id)
   if (e.id === 'macro-equi-diff')
     return (
-      <div className="diagram">
+      <a className="diagram" href={MED_FIGURE} target="_blank" rel="noopener">
         <img src={MED_FIGURE} width={1600} height={1180} alt="Macro-Equi-Diff architecture. A transformer predicts anchor atoms on an acyclic molecule, equivariant diffusion generates a linker from noise, and the two are joined into a macrocycle." />
-      </div>
+      </a>
     )
   if (e.logo)
     return (
@@ -22,7 +22,11 @@ function Stage({ e }: { e: Entry }) {
         {e.shot && <img src={e.shot} alt={`${e.title} home screen (sample data)`} />}
       </div>
     )
-  if (project?.shots?.length) return <img className="screen" src={project.shots[0].src} alt={project.shots[0].alt} />
+  if (project?.shots?.length) return (
+      <a className="shot" href={project.shots[0].src} target="_blank" rel="noopener">
+        <img className="screen" src={project.shots[0].src} alt={project.shots[0].alt} />
+      </a>
+    )
   if (project && DRAWINGS[e.id]) return <Drawing name={e.id} />
   return (
     <p className="giant">

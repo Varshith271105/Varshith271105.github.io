@@ -1,5 +1,18 @@
 # Kavadi Varshith Reddy: portfolio
 
+**Live site: https://varshith271105.github.io** · [Text version](https://varshith271105.github.io/?view=text)
+
+![3D lab](.github/screens/lab.jpg)
+
+| Inside the lab | Text version | Project page |
+| --- | --- | --- |
+| ![A station in the lab](.github/screens/lab-station.jpg) | ![Spiral of projects](.github/screens/spiral.jpg) | ![Project page](.github/screens/project.jpg) |
+
+<p>
+  <img src=".github/screens/phone-lab.jpg" width="240" alt="3D lab on a phone">
+  <img src=".github/screens/phone-text.jpg" width="240" alt="Text version on a phone">
+</p>
+
 Two views of the same work, built with Vite, React, TypeScript and Three.js (React Three Fiber).
 
 - **3D lab** (`/`): a night lab on a round platform, one object per project.

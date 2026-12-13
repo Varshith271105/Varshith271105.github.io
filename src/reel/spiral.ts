@@ -135,7 +135,7 @@ export function createSpiral(canvas: HTMLCanvasElement, { covers, reduced, onFro
     const speed = reduced ? 0 : THREE.MathUtils.clamp((offset - before) / Math.max(dt, 0.001) / 9, -1, 1)
 
     const narrow = camera.aspect < 0.9
-    const radius = narrow ? 3.3 : 5
+    const radius = narrow ? 4.1 : 5
     const distance = radius + (narrow ? 11.5 : 9.5)
     tilt.lerp(pointer.x > 2 ? new THREE.Vector2() : pointer, 0.04)
     camera.position.set(tilt.x * 0.7, 0.4 + tilt.y * 0.5, distance)
@@ -144,15 +144,15 @@ export function createSpiral(canvas: HTMLCanvasElement, { covers, reduced, onFro
     cards.forEach((card, i) => {
       const k = wrap(i - offset)
       const a = k * STEP
-      card.position.set(Math.sin(a) * radius, -k * RISE, Math.cos(a) * radius)
+      card.position.set(Math.sin(a) * radius, -k * (narrow ? 1.05 : RISE), Math.cos(a) * radius)
       card.rotation.y = a
-      card.scale.setScalar(narrow ? 0.72 : 1)
+      card.scale.setScalar(narrow ? 0.88 : 1)
       const u = card.material.uniforms
       u.uSpeed.value = speed
       u.uTime.value = now / 1000
       u.uHover.value += ((hovered === card ? 1 : 0) - u.uHover.value) * 0.1
       u.uNear.value = distance - radius * 0.6
-      u.uFar.value = distance + radius
+      u.uFar.value = distance + radius * (narrow ? 2 : 1)
     })
 
     const at = ((Math.round(offset) % COUNT) + COUNT) % COUNT

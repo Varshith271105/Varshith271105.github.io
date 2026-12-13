@@ -77,7 +77,7 @@ nav > :last-child { justify-self: end; }
 .duo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(1rem, 4vw, 4rem); }
 .duo img:first-child { width: min(34rem, 100%); border-radius: 20px; }
 .duo img:last-child { height: min(38rem, 66vh); width: auto; border-radius: 24px; box-shadow: 0 30px 60px rgb(0 0 0 / 0.25); }
-.diagram { width: min(66rem, 100%); overflow-x: auto; background: #fff; border-radius: 18px; padding: 1rem; }
+.diagram { display: block; width: min(66rem, 100%); overflow-x: auto; background: #fff; border-radius: 18px; padding: 1rem; }
 .diagram img { width: 100%; height: auto; min-width: 42rem; }
 .hero .drawing { width: min(34rem, 80%); height: min(34rem, 60vh); overflow: visible; }
 .drawing path { fill: none; stroke: currentcolor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: draw 2.8s 0.6s ease-in-out forwards; }
@@ -173,7 +173,11 @@ dialog .pill { color: #fff; }
   .index { padding-top: 9rem; }
   .index ul { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .index li:nth-of-type(even) { translate: none; }
-  .hero { min-height: 56vh; }
+  .hero, .hero.experience, .hero.about { min-height: 0; padding: 4.5rem 0.6rem 1.5rem; }
+  .hero .screen { max-height: none; }
+  .diagram { padding: 0.4rem; overflow: visible; }
+  .diagram img { min-width: 0; }
+  .stage h1 { font-size: 19vw; color: #3b3b44; justify-content: flex-end; padding-bottom: 9.5rem; }
   .paper > header, .facts, .story, .gallery, .timeline li, .form { grid-template-columns: minmax(0, 1fr); }
   .story .wide > ul { columns: 1; }
   .gallery button:nth-of-type(even) { margin: 0; }

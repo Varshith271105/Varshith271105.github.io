@@ -81,6 +81,7 @@ export default function App() {
 
   useEffect(() => {
     panel.current?.scrollTo(0, 0)
+    panel.current?.classList.remove('up')
     const current = document.querySelector<HTMLElement>('nav [aria-current="true"]')
     const bar = current?.parentElement
     if (current && bar) bar.scrollLeft = current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2
@@ -203,7 +204,17 @@ export default function App() {
       )}
 
       {station && (
-        <aside className="panel" ref={panel} aria-label={station.label}>
+        <aside
+          className="panel"
+          ref={panel}
+          aria-label={station.label}
+          // on phones the sheet rises to full height once the visitor reads on
+          onScroll={(e) => {
+            const el = e.currentTarget
+            if (el.scrollTop === 0) el.classList.remove('up')
+            else if (el.scrollTop > 30 && el.scrollHeight - el.clientHeight > window.innerHeight * 0.5) el.classList.add('up')
+          }}
+        >
           <div className="panel-bar">
             <button className="btn ghost small" onClick={() => go(null)}>
               Back to lab

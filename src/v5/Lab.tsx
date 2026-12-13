@@ -249,11 +249,27 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
     const free = (size.width - panel) / (size.height * (open && narrow ? 0.45 : 1))
     const fit = Math.max(1, (open ? 1.05 : 1.55) / free) * (open && narrow ? 1.35 : 1)
     if (!open && state.entered && !reduced && !state.dragged) state.orbit += dt * 0.045
-    const goal = open
+    const portrait = narrow && size.height > size.width
+    const fov = portrait ? 52 : 38
+    ;(camera as THREE.PerspectiveCamera).fov = fov // applied by setViewOffset below
+    const half = Math.tan((fov * Math.PI) / 360) * (size.width / size.height)
+    const far = 20 / half // the whole disc across the screen
+    const near = Math.max(12, 3.7 / half) // one station across the screen
+    const upright = open
+      ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 1.9, ox: 0, oy: size.height * 0.29 }
+      : { angle: state.orbit, radius: far * 0.66, y: far * 0.75 + state.lift, tr: 0, ty: 0.4, ox: 0, oy: -size.height * 0.02 }
+    const wide = open
       ? { angle: angleOf(i), radius: RADIUS + 10 * fit, y: 4.4 + 1.4 * (fit - 1), tr: RADIUS, ty: 1.9, ox: panel / 2, oy: narrow ? size.height * 0.25 : 0 }
       : state.entered
         ? { angle: state.orbit, radius: (narrow ? 34 : 41) * Math.min(fit, narrow ? 1.5 : 2.1), y: ((narrow ? 17 : 21) + state.lift) * Math.min(fit, narrow ? 1.5 : 1.8), tr: 0, ty: 0.4, ox: narrow ? 0 : -Math.min(size.width * 0.16, 270), oy: narrow ? -size.height * 0.17 : 0 }
         : { angle: -1.4, radius: 58, y: 40, tr: 0, ty: 1, ox: 0, oy: 0 }
+    const goal = portrait && (open || state.entered) ? upright : wide
+    if (narrow && !portrait && !open && state.entered) {
+      // a phone on its side: step back so the disc clears the text and the dock
+      goal.radius *= 1.75
+      goal.y *= 1.75
+      goal.oy = -size.height * 0.04
+    }
     const k = reduced ? 1 : 1 - Math.exp(-dt * 2.4)
     c.angle += Math.atan2(Math.sin(goal.angle - c.angle), Math.cos(goal.angle - c.angle)) * k
     for (const key of ['radius', 'y', 'tr', 'ty', 'ox', 'oy'] as const) c[key] += (goal[key] - c[key]) * k
