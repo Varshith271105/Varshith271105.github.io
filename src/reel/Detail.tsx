@@ -137,7 +137,7 @@ function ProjectBody({ p }: { p: Project }) {
   )
 }
 
-export function Body({ id }: { id: string }) {
+function Body({ id }: { id: string }) {
   const [copied, setCopied] = useState('')
   const project = projects.find((p) => p.slug === id)
   if (project) return <ProjectBody p={project} />

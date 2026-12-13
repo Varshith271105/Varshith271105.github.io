@@ -8,7 +8,7 @@ export const person = {
   email: 'varshu271105@gmail.com',
   location: 'Hyderabad, India',
   about:
-    'I am a computer science student at KMIT, Hyderabad, and an AI Intern at Aiden AI, building RAG systems, MCP agents and LLM applications. Earlier, at Drugparadigm, I led a pipeline that generates drug molecules.',
+    'I write the software around AI models: backends, agent tools and apps people can use. AI Intern at Aiden AI and computer science student at KMIT, Hyderabad.',
   github: 'https://github.com/Varshith271105',
   linkedin: 'https://www.linkedin.com/in/kvarshithreddy2711',
   preprint: 'https://www.biorxiv.org/cgi/content/short/2026.02.05.703948v1',
@@ -251,6 +251,14 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
+/** What I build, each backed by projects on this site. */
+export const builds = [
+  { title: 'AI backends', text: 'APIs that put language models to work: retrieval, agents, tools.', slugs: ['cvcraft'] },
+  { title: 'Web apps', text: 'React front ends on Node and Python services.', slugs: ['medical-annotation', 'sketch-to-jewelry'] },
+  { title: 'Android apps', text: 'Offline first. No account, no internet permission.', slugs: ['nidhi'] },
+  { title: 'ML models', text: 'Diffusion and transformer models, trained and evaluated.', slugs: ['macro-equi-diff'] },
+]
+
 export const experience = [
   {
     org: 'Aiden AI',
@@ -258,6 +266,12 @@ export const experience = [
     period: 'Aug 2026 – Present',
     place: 'Hyderabad, India',
     summary: 'Building the retrieval and agent layer for context-aware enterprise knowledge.',
+    headline: 'Backend for LLM applications',
+    highlights: [
+      ['RAG pipelines', 'Chunking, embeddings and vector search'],
+      ['Agents and MCP', 'Tool calling and multi-step workflows'],
+      ['Shipped services', 'RAG and text models as Flask apps'],
+    ],
     points: [
       'Developed semantic Retrieval-Augmented Generation pipelines using embedding models, text chunking, vector search and LLMs.',
       'Built AI agent harnesses and integrated Model Context Protocol tools and external services, enabling tool calling, multi-step agent workflows and knowledge-graph-driven retrieval.',
@@ -271,6 +285,12 @@ export const experience = [
     period: 'Mar 2025 – Dec 2025',
     place: 'Hyderabad, India',
     summary: 'Led a generative pipeline that designs macrocyclic drug candidates.',
+    headline: 'Led an ML engineering pipeline',
+    highlights: [
+      ['Model code', 'Transformer and diffusion models in PyTorch'],
+      ['Scaled training', 'DDP on A100 GPUs, in Docker'],
+      ['93% valid', 'Generated molecules, checked by docking'],
+    ],
     points: [
       'Led development of a deep-learning pipeline for acyclic-to-macrocycle molecular generation, achieving 93% valid compound generation.',
       'Implemented transformer and diffusion-based generative models in PyTorch and DeepChem, trained on distributed A100 GPUs with DDP in Dockerized research environments.',

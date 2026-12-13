@@ -26,11 +26,17 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
+const groups = [
+  ['Projects', stations.filter((s) => s.slug)],
+  ['More', stations.filter((s) => !s.slug)],
+] as const
+
 const fromHash = () => stations.find((s) => `#${s.id}` === location.hash)?.id ?? null
 
 export default function App() {
   const [done, setDone] = useState(0)
   const [active, setActive] = useState<StationId | null>(fromHash)
+  const [menu, setMenu] = useState<string | null>(null)
   const rig = useRef<Rig>({ orbit: 0, lift: 0, dragged: 0 })
   const labels = useRef(new Map<string, HTMLElement>())
   const panel = useRef<HTMLElement>(null)
@@ -61,6 +67,7 @@ export default function App() {
 
   const go = useCallback((id: StationId | null) => {
     setActive(id)
+    setMenu(null)
     setHash(id)
   }, [])
 
@@ -74,7 +81,7 @@ export default function App() {
     panel.current?.scrollTo(0, 0)
     panel.current?.classList.remove('up')
     const current = document.querySelector<HTMLElement>('nav [aria-current="true"]')
-    const bar = current?.parentElement
+    const bar = current?.closest('nav')
     if (current && bar) bar.scrollLeft = current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2
   }, [active])
 
@@ -165,14 +172,11 @@ export default function App() {
               </p>
             </header>
             <section className="directory" aria-label="Directory">
-              {[
-                ['Projects', stations.filter((s) => s.slug)],
-                ['More', stations.filter((s) => !s.slug)],
-              ].map(([title, list]) => (
-                <div key={title as string}>
-                  <h2>{title as string}</h2>
+              {groups.map(([title, list]) => (
+                <div key={title}>
+                  <h2>{title}</h2>
                   <ul>
-                    {(list as typeof stations).map((s) => (
+                    {list.map((s) => (
                       <li key={s.id}>
                         <button style={{ '--c': s.color } as React.CSSProperties} onClick={() => go(s.id)}>
                           {s.label}
@@ -245,11 +249,21 @@ export default function App() {
         </aside>
       )}
 
+      {/* a wide screen shows every name in one bar; a phone shows two buttons that open them */}
       <nav aria-label="Stations">
-        {stations.map((s) => (
-          <button key={s.id} style={{ '--c': s.color } as React.CSSProperties} aria-current={s.id === active} onClick={() => go(s.id)}>
-            {s.label}
-          </button>
+        {groups.map(([title, list]) => (
+          <div className="group" key={title}>
+            <button className="tab" aria-expanded={menu === title} onClick={() => setMenu(menu === title ? null : title)}>
+              {title}
+            </button>
+            <div className={`items${menu === title ? ' shown' : ''}`}>
+              {list.map((s) => (
+                <button key={s.id} style={{ '--c': s.color } as React.CSSProperties} aria-current={s.id === active} onClick={() => go(s.id)}>
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </nav>
     </div>

@@ -47,6 +47,8 @@ img { max-width: 100%; display: block; }
 .intro .key { display: none; }
 .intro > p { text-shadow: 0 1px 8px var(--night), 0 0 20px var(--night); font-weight: 500; }
 nav { position: fixed; inset: auto 0.5rem 0.8rem; margin: 0 auto; width: max-content; z-index: 1300; display: flex; gap: 0.1rem; max-width: calc(100% - 1rem); overflow-x: auto; scrollbar-width: none; background: rgb(20 17 58 / 0.94); border: 1px solid var(--line); border-radius: 99px; padding: 0.3rem; }
+nav .group, nav .items { display: contents; }
+nav .tab { display: none; }
 nav button { flex: none; background: none; border: 0; border-radius: 99px; padding: 0.35rem 0.6rem; font-size: 0.85rem; font-weight: 650; }
 nav button:hover { background: rgb(255 255 255 / 0.1); }
 nav button[aria-current='true'] { background: var(--c); color: var(--night); }
@@ -137,9 +139,13 @@ dialog::backdrop { background: rgb(5 4 18 / 0.88); }
   .intro .hint { display: none; }
   .directory, .now { display: none; }
   .app:not(.open) nav { display: flex; }
-  /* every name on screen, no sideways scrolling */
-  nav { flex-wrap: wrap; justify-content: center; width: auto; inset-inline: 0.4rem; max-width: none; overflow: visible; gap: 0.2rem; border-radius: 18px; padding: 0.35rem; }
-  nav button { min-height: 2.25rem; font-size: 0.82rem; padding: 0.2rem 0.6rem; background: rgb(255 255 255 / 0.07); }
+  /* two big buttons; their names open above them, so nothing scrolls sideways */
+  nav { inset-inline: 0.6rem; width: auto; max-width: none; overflow: visible; gap: 0.4rem; border-radius: 99px; padding: 0.35rem; }
+  nav .tab { display: block; flex: 1; min-height: 2.6rem; font-size: 1rem; background: rgb(255 255 255 / 0.08); }
+  nav .tab[aria-expanded='true'] { background: #fff; color: var(--night); }
+  nav .items { display: none; }
+  nav .items.shown { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; position: absolute; inset: auto 0 calc(100% + 0.5rem); padding: 0.7rem; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+  nav .items button { min-height: 2.6rem; padding: 0.3rem 0.9rem; font-size: 0.92rem; border: 1px solid var(--c); }
   /* a station has its own Back, Previous and Next */
   .app.open nav { display: none; }
   .intro h1 { font-size: 2.2rem; }
@@ -154,7 +160,7 @@ dialog::backdrop { background: rgb(5 4 18 / 0.88); }
   .intro h1 { font-size: 1.7rem; }
   .intro > p { font-size: 0.8rem; line-height: 1.35; margin-block: 0.35rem; }
   .intro .key { display: none; }
-  nav button { min-height: 1.9rem; font-size: 0.74rem; padding: 0.1rem 0.45rem; }
+  nav .tab { min-height: 2.3rem; }
 }
 /* a phone on its side: text on the left, disc on the right */
 @media (max-width: 899px) and (max-height: 500px) { .side { right: auto; width: 40%; } }

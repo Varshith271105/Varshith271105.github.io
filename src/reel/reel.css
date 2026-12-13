@@ -142,21 +142,40 @@ dialog .pill { color: #fff; }
 
 /* Experience and About me, laid out on one page */
 .reel.list nav { inset: 0 0 auto; padding: 0.7rem 1.2rem; background: var(--black); border-bottom: 1px solid var(--line); }
-.page { max-width: 68rem; margin: 6rem auto 3rem; animation: fade 0.6s both; }
-.page .paper { padding: clamp(1.8rem, 5vw, 4rem) clamp(1.1rem, 5vw, 4rem); }
-.page h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1rem; }
-.page h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
-.page .lead { max-width: 46rem; }
-.page .numbers { margin: 2rem 0 0; }
-.page .numbers strong { font-size: clamp(2.4rem, 6vw, 3.6rem); margin-bottom: 0.3rem; }
-.page .cards { margin: 0; }
-.page .cards section { border: 1px solid var(--rule); }
-.page .more { margin-top: 0.6rem; border: 0; }
-.page .score { font-size: 2.2rem; margin-bottom: 0.8rem; }
-.page .actions { margin: 2.5rem 0 0; }
-.part { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 2rem; }
-.part h2 { margin-bottom: 1rem; }
-.place { color: var(--soft); margin-top: -0.6rem; }
+.page { max-width: 68rem; margin: 0 auto; padding: 7.5rem clamp(1rem, 4vw, 2rem) 4rem; animation: fade 0.6s both; }
+.page h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 800; font-stretch: 112%; line-height: 1.02; letter-spacing: -0.03em; max-width: 18ch; margin-bottom: 1.2rem; }
+.page > h2 { font-size: 1.7rem; margin: 3.5rem 0 1rem; }
+.page ul { list-style: none; padding: 0; margin: 0; }
+.page .intro { font-size: 1.25rem; max-width: 40rem; color: #c9c9ce; }
+.page .actions { margin: 1.2rem 0 2.5rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+.stats li { padding: 1.2rem 0; color: var(--grey); font-size: 0.95rem; }
+.stats strong { display: block; color: var(--white); font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.1; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; }
+.tiles section { display: flex; flex-direction: column; background: var(--c); color: #0b0b0c; border-radius: 20px; padding: 1.4rem; }
+.tiles section:first-child { color: #fff; }
+.tiles h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; }
+.tiles p { font-weight: 500; }
+.tiles .proof { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: auto 0 0; }
+.proof button { background: #0b0b0c; color: #fff; border: 0; border-radius: 99px; padding: 0.45rem 0.9rem; font-size: 0.9rem; font-weight: 600; text-align: left; }
+
+.tools { margin: 0; }
+.tools div, .rows li { display: grid; grid-template-columns: 1fr 2fr; gap: 0.3rem 2rem; border-top: 1px solid var(--line); padding: 1rem 0; }
+.tools dt, .rows strong { font-weight: 700; }
+.tools dd, .rows span, .rows a { margin: 0; color: var(--grey); }
+
+.job { --c: #7a4dff; border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 20px; padding: clamp(1.2rem, 4vw, 2.5rem); margin-top: 1.5rem; background: #141416; }
+.job header p { margin: 0; color: var(--grey); }
+.job header strong { color: var(--white); }
+.job h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 0.5rem 0; }
+.page .job .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin: 1.5rem 0 1rem; }
+.points li { background: color-mix(in srgb, var(--c) 18%, #141416); border-radius: 14px; padding: 0.9rem 1rem; color: #c9c9ce; line-height: 1.35; }
+.points strong { display: block; color: var(--white); font-size: 1.15rem; margin-bottom: 0.2rem; }
+.job summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
+.job details ul { list-style: disc; padding-left: 1.2rem; margin: 0.6rem 0; color: #c9c9ce; }
+.job details li { margin-bottom: 0.5rem; }
+.job details p { color: var(--grey); margin: 0; }
 
 /* what comes after the sheet: the next one, half in view */
 .next { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; height: 22rem; overflow: hidden; border: 0; background: none; padding: 4rem 1rem 0; text-align: center; }
@@ -195,7 +214,10 @@ dialog .pill { color: #fff; }
   .who { left: 1rem; right: 1rem; max-width: none; bottom: auto; top: 6.8rem; text-align: center; }
   .index { padding-top: 9rem; }
   .reel.list nav { padding: 0.6rem 0.7rem; }
-  .page { margin: 7.4rem 0.5rem 1rem; }
+  .page { padding-top: 8.2rem; }
+  .tools div, .rows li { grid-template-columns: minmax(0, 1fr); }
+  .stats strong { font-size: 2.2rem; }
+  .stats li { font-size: 0.82rem; }
   .index ul { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .index li:nth-of-type(even) { translate: none; }
   .hero { min-height: 0; padding: 4.5rem 0.6rem 1.5rem; }
