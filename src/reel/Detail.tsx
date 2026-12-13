@@ -137,7 +137,7 @@ function ProjectBody({ p }: { p: Project }) {
   )
 }
 
-function Body({ id }: { id: string }) {
+export function Body({ id }: { id: string }) {
   const [copied, setCopied] = useState('')
   const project = projects.find((p) => p.slug === id)
   if (project) return <ProjectBody p={project} />
@@ -317,7 +317,7 @@ export default function Detail({ index, covers, open, close }: { index: number; 
         <div className="paper">
           <header>
             <div>
-              <p className="tag">{e.tag}</p>
+              <p className="tag">{e.id === 'contact' ? 'Say hello' : e.tag}</p>
               <h2>{e.title}</h2>
             </div>
             <div>
@@ -339,11 +339,13 @@ export default function Detail({ index, covers, open, close }: { index: number; 
           <Body id={e.id} />
         </div>
       </article>
-      <button className="next" onClick={() => open(next)}>
-        <span>{e.group === 'projects' ? 'Next project' : 'Next'}</span>
-        <strong>{entries[next].title}</strong>
-        <img src={covers[next]} alt="" />
-      </button>
+      {e.group === 'projects' && (
+        <button className="next" onClick={() => open(next)}>
+          <span>Next project</span>
+          <strong>{entries[next].title}</strong>
+          <img src={covers[next]} alt="" />
+        </button>
+      )}
     </div>
   )
 }

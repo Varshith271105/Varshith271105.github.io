@@ -181,7 +181,7 @@ export default function App() {
 
       {loaded && section !== 'projects' && (
         <div inert={open >= 0}>
-          {section === 'experience' ? <Experience /> : <About contact={() => show(entries.findIndex((e) => e.id === 'contact'))} />}
+          {section === 'experience' ? <Experience /> : <About />}
         </div>
       )}
 

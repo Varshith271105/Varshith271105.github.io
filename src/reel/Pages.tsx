@@ -1,5 +1,6 @@
 import { siCplusplus, siCss, siDocker, siFastapi, siFlask, siGit, siHtml5, siJavascript, siModelcontextprotocol, siMongodb, siMysql, siOpenjdk, siPostgresql, siPython, siPytorch, siQdrant, siReact, siSqlite, siTensorflow } from 'simple-icons'
 import { achievements, education, experience, facts, moreProjects, person, skillGroups } from '../data/profile'
+import { Body } from './Detail'
 
 const colors = ['#7a4dff', '#ff5a2c', '#00d1c1', '#ffb000']
 
@@ -58,42 +59,53 @@ export function MoreProjects() {
 export function Experience() {
   return (
     <main className="page">
-      <h1>Where I have worked</h1>
+      <h1>Where I have put AI to work</h1>
       {experience.map((j, i) => (
         <section className="job" key={j.org} style={{ '--c': colors[i % colors.length] } as React.CSSProperties}>
           <header>
-            <p>
-              {j.period} · {j.place}
+            <p className="when">
+              {j.period.includes('Present') && <b>Now</b>}
+              {j.period}
             </p>
             <h2>{j.headline}</h2>
             <p>
-              <strong>{j.role}</strong> at {j.org}
+              {j.role} · {j.org} · {j.place}
             </p>
           </header>
-          <ul className="points">
-            {j.highlights.map(([title, text]) => (
-              <li key={title}>
-                <strong>{title}</strong>
-                {text}
-              </li>
-            ))}
-          </ul>
-          <details>
-            <summary>Full details</summary>
-            <ul>
-              {j.points.map((x) => (
-                <li key={x}>{x}</li>
+          <div className="body">
+            {/* a light runs along the steps, in the order the data takes */}
+            <ol className="flow" aria-label="How the system works">
+              {j.flow.map((x, n) => (
+                <li key={x} style={{ animationDelay: `${n * 0.6}s`, animationDuration: `${j.flow.length * 0.6}s` }}>
+                  {x}
+                </li>
+              ))}
+            </ol>
+            <ul className="points">
+              {j.highlights.map(([big, text]) => (
+                <li key={big}>
+                  <strong>{big}</strong>
+                  {text}
+                </li>
               ))}
             </ul>
-            <p>Built with {j.stack.join(', ')}.</p>
-          </details>
+            <details>
+              <summary>The full story</summary>
+              <ul>
+                {j.points.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <p>Built with {j.stack.join(', ')}.</p>
+            </details>
+          </div>
         </section>
       ))}
     </main>
   )
 }
 
-export function About({ contact }: { contact: () => void }) {
+export function About() {
   const numbers = [
     [facts.cgpa, 'CGPA out of 10'],
     [facts.leetcode, 'LeetCode problems'],
@@ -104,7 +116,7 @@ export function About({ contact }: { contact: () => void }) {
       <h1>I take AI from a model to a product</h1>
       <p className="intro">{person.about}</p>
       <p className="actions">
-        <button className="pill solid" onClick={contact}>
+        <button className="pill solid" onClick={() => document.getElementById('say-hello')?.scrollIntoView({ behavior: 'smooth' })}>
           Get in touch
         </button>
         <a className="pill" href={person.github}>
@@ -144,13 +156,11 @@ export function About({ contact }: { contact: () => void }) {
 
       <h2>Awards and publication</h2>
       <ul className="awards">
-        {achievements.map((a) => (
+        {achievements.filter((a) => a.image).map((a) => (
           <li key={a.title + a.where}>
-            {a.image && (
-              <a href={a.image} target="_blank" rel="noopener">
-                <img src={a.image} alt={`Proof: ${a.title}, ${a.where}. Open full size.`} loading="lazy" />
-              </a>
-            )}
+            <a href={a.image} target="_blank" rel="noopener">
+              <img src={a.image} alt={`Proof: ${a.title}, ${a.where}. Open full size.`} loading="lazy" />
+            </a>
             <h3>{a.title}</h3>
             {a.href ? <a href={a.href}>{a.where}</a> : <span>{a.where}</span>}
             <p>{a.note}</p>
@@ -161,6 +171,16 @@ export function About({ contact }: { contact: () => void }) {
                 </a>
               </p>
             )}
+          </li>
+        ))}
+      </ul>
+      <ul className="rows">
+        {achievements.filter((a) => !a.image).map((a) => (
+          <li key={a.title + a.where}>
+            <strong>{a.title}</strong>
+            <span>
+              {a.href ? <a href={a.href}>{a.where}</a> : a.where} · {a.note}
+            </span>
           </li>
         ))}
       </ul>
@@ -176,6 +196,11 @@ export function About({ contact }: { contact: () => void }) {
           </li>
         ))}
       </ul>
+
+      <section className="sheet contact" id="say-hello">
+        <h2>Say hello</h2>
+        <Body id="contact" />
+      </section>
     </main>
   )
 }

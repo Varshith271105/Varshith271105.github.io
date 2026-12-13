@@ -266,11 +266,12 @@ export const experience = [
     period: 'Aug 2026 – Present',
     place: 'Hyderabad, India',
     summary: 'Building the retrieval and agent layer for context-aware enterprise knowledge.',
-    headline: 'Backend for LLM applications',
+    headline: 'Making LLMs look things up, then act',
+    flow: ['Documents', 'Embeddings', 'Vector search', 'Knowledge graph', 'Agent', 'Answer'],
     highlights: [
-      ['RAG pipelines', 'Chunking, embeddings and vector search'],
-      ['Agents and MCP', 'Tool calling and multi-step workflows'],
-      ['Shipped services', 'RAG and text models as Flask apps'],
+      ['RAG', 'Answers grounded in company knowledge: chunking, embeddings and vector search'],
+      ['MCP', 'Agents that call tools and finish multi-step tasks'],
+      ['Flask', 'Shipped as running services, not left in notebooks'],
     ],
     points: [
       'Developed semantic Retrieval-Augmented Generation pipelines using embedding models, text chunking, vector search and LLMs.',
@@ -285,11 +286,12 @@ export const experience = [
     period: 'Mar 2025 – Dec 2025',
     place: 'Hyderabad, India',
     summary: 'Led a generative pipeline that designs macrocyclic drug candidates.',
-    headline: 'Led an ML engineering pipeline',
+    headline: 'Teaching a model to close molecular rings',
+    flow: ['Molecule', 'Transformer', 'Diffusion', 'New ring', 'Docking check'],
     highlights: [
-      ['Model code', 'Transformer and diffusion models in PyTorch'],
-      ['Scaled training', 'DDP on A100 GPUs, in Docker'],
-      ['93% valid', 'Generated molecules, checked by docking'],
+      ['93%', 'Valid molecules from the pipeline I led'],
+      ['A100', 'Distributed training with DDP, packaged in Docker'],
+      ['bioRxiv', 'Written up as a preprint, now under review'],
     ],
     points: [
       'Led development of a deep-learning pipeline for acyclic-to-macrocycle molecular generation, achieving 93% valid compound generation.',
