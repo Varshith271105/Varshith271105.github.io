@@ -137,42 +137,42 @@ export default function App() {
       </div>
 
       {entered && !station && (
-        <header className="intro">
-          <h1>{person.name}</h1>
-          <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.</p>
-          <p>Drag to look around. Select an object or a name to go there.</p>
-          <p className="links">
-            <button className="btn" onClick={() => go(stations[0].id)}>
-              Take me through
-            </button>
-            <a className="btn ghost" href={TEXT}>
-              Text version
-            </a>
-          </p>
-        </header>
-      )}
-
-      {entered && !station && (
         <>
-          <section className="directory" aria-label="Directory">
-            {[
-              ['Projects', stations.filter((s) => s.slug)],
-              ['More', stations.filter((s) => !s.slug)],
-            ].map(([title, list]) => (
-              <div key={title as string}>
-                <h2>{title as string}</h2>
-                <ul>
-                  {(list as typeof stations).map((s) => (
-                    <li key={s.id}>
-                      <button style={{ '--c': s.color } as React.CSSProperties} onClick={() => go(s.id)}>
-                        {s.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
+          {/* one column, so the box can never sit on top of the introduction */}
+          <div className="side">
+            <header className="intro">
+              <h1>{person.name}</h1>
+              <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.</p>
+              <p>Drag to look around. Select an object or a name to go there.</p>
+              <p className="links">
+                <button className="btn" onClick={() => go(stations[0].id)}>
+                  Take me through
+                </button>
+                <a className="btn ghost" href={TEXT}>
+                  Text version
+                </a>
+              </p>
+            </header>
+            <section className="directory" aria-label="Directory">
+              {[
+                ['Projects', stations.filter((s) => s.slug)],
+                ['More', stations.filter((s) => !s.slug)],
+              ].map(([title, list]) => (
+                <div key={title as string}>
+                  <h2>{title as string}</h2>
+                  <ul>
+                    {(list as typeof stations).map((s) => (
+                      <li key={s.id}>
+                        <button style={{ '--c': s.color } as React.CSSProperties} onClick={() => go(s.id)}>
+                          {s.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          </div>
           <dl className="now">
             {facts.job && (
               <div className="wide">
