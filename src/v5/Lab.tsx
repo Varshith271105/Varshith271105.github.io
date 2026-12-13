@@ -10,7 +10,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { PROPS, Rod, neon } from './props'
 import { RADIUS, angleOf, stations, type StationId } from './stations'
-import { face, glow, sign } from './textures'
+import { face, glow, sign, sky } from './textures'
 
 export type Rig = { orbit: number; lift: number; dragged: number; entered: boolean }
 
@@ -62,7 +62,7 @@ function Studio() {
   }, [gl, get])
   return (
     <>
-      <color attach="background" args={['#0a0822']} />
+      <primitive object={sky()} attach="background" />
       <fog attach="fog" args={['#0a0822', 34, 74]} />
       <hemisphereLight args={['#b9b0ff', '#1a0f33', 0.9]} />
       <directionalLight position={[6, 14, 8]} intensity={1.5} color="#fff1e0" />

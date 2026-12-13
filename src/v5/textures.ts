@@ -44,6 +44,32 @@ export const sign = (text: string, color: string) =>
     g.fillText(text, 512, 132)
   })
 
+/** The night behind the lab: soft colour clouds and a fixed scatter of stars. */
+export const sky = () =>
+  paint('sky', 2048, 1152, (g) => {
+    g.fillStyle = '#0c0a2a'
+    g.fillRect(0, 0, 2048, 1152)
+    const clouds: [number, number, number, string][] = [
+      [1500, 180, 900, 'rgba(110,70,230,0.55)'],
+      [300, 950, 800, 'rgba(40,90,200,0.45)'],
+      [1850, 1000, 600, 'rgba(200,60,170,0.3)'],
+    ]
+    for (const [x, y, r, color] of clouds) {
+      const fill = g.createRadialGradient(x, y, 0, x, y, r)
+      fill.addColorStop(0, color)
+      fill.addColorStop(1, 'rgba(0,0,0,0)')
+      g.fillStyle = fill
+      g.fillRect(0, 0, 2048, 1152)
+    }
+    for (let i = 0; i < 700; i++) {
+      // a fixed sequence, so the sky never changes between visits
+      g.fillStyle = `rgba(235,232,255,${0.35 + ((i * 0.7548) % 1) * 0.65})`
+      g.beginPath()
+      g.arc(((i * 0.6180339) % 1) * 2048, ((i * 0.4142136) % 1) * 1152, i % 23 ? 1.1 : 2.4, 0, Math.PI * 2)
+      g.fill()
+    }
+  })
+
 export const glow = () =>
   paint('glow', 256, 256, (g) => {
     const r = g.createRadialGradient(128, 128, 0, 128, 128, 128)

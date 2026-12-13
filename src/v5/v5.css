@@ -7,6 +7,9 @@
   --c: #8b6cff;
 }
 * { box-sizing: border-box; }
+/* pages still scroll; the bar itself is never drawn, so it cannot cut into the layout */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 html, body, #root, .app { height: 100%; }
 body { margin: 0; overflow: hidden; background: var(--night); color: var(--text); font: 400 1rem/1.55 'Bricolage Grotesque Variable', system-ui, sans-serif; }
 h1, h2, h3, h4 { margin: 0 0 0.5rem; line-height: 1.05; font-weight: 800; text-wrap: balance; }
