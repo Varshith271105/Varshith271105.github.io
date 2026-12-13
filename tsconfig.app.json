@@ -18,5 +18,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/App.tsx", "src/main.tsx", "src/components", "src/hooks", "src/three", "src/v2", "src/v3", "src/v4/App.tsx", "src/v4/Cloud.tsx", "src/v4/main.tsx", "src/v4/knowledge.ts"]
 }

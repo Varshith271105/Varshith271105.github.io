@@ -379,3 +379,10 @@ export const exploring = [
     body: 'Taking Macro-Equi-Diff through peer review and extending equivariant diffusion to new scaffolds.',
   },
 ]
+
+/** Short forms for the summary cards, read from the lists above. */
+export const facts = {
+  job: experience[0], // newest first
+  cgpa: education[0].score.match(/[\d.]+/)![0],
+  leetcode: achievements.find((a) => a.where === 'LeetCode')!.title.split(' ')[0],
+}

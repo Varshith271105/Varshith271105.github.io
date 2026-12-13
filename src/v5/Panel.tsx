@@ -83,7 +83,7 @@ function Contact() {
         >
           Copy address
         </button>
-        <a className="btn" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}`}>
+        <a className="btn" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}`} target="_blank" rel="noopener">
           Write in Gmail
         </a>
         <a className="btn ghost" href={`mailto:${person.email}`}>
@@ -104,7 +104,7 @@ function Contact() {
 
 export default function Panel({ station, go, reduced }: { station: Station; go: (id: StationId) => void; reduced: boolean }) {
   const project = projects.find((p) => p.slug === station.slug)
-  if (project) return <Project key={project.slug} p={project} highlight={false} reduced={reduced} />
+  if (project) return <Project key={project.slug} p={project} reduced={reduced} />
   if (station.id === 'skills') return <Skills go={go} />
   if (station.id === 'contact') return <Contact />
   if (station.id === 'experience')

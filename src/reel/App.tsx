@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { person } from '../data/profile'
+import { setHash } from '../shared/history'
 import Detail from './Detail'
 import { entries, paintCovers, type Group } from './entries'
 import { createSpiral } from './spiral'
@@ -26,11 +27,28 @@ export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const spiral = useRef<ReturnType<typeof createSpiral> | null>(null)
   const loaded = !!covers && count >= 100
+  const opener = useRef<HTMLElement | null>(null)
 
   const show = (i: number) => {
+    // remember where the visitor was, to put them back there on close
+    if (i >= 0 && !document.querySelector('.detail')) opener.current = document.activeElement as HTMLElement
     setOpen(i)
-    history.replaceState(null, '', i < 0 ? location.pathname + location.search : `#${entries[i].id}`)
+    setHash(i < 0 ? null : entries[i].id)
   }
+
+  useEffect(() => {
+    const back = () => {
+      const i = fromHash()
+      setOpen(i)
+      if (i >= 0) setSection(entries[i].group)
+    }
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [])
+
+  useEffect(() => {
+    if (open < 0) opener.current?.focus()
+  }, [open])
 
   useEffect(() => {
     let live = true
@@ -72,7 +90,7 @@ export default function App() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, dialog')) return
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea, dialog')) return
       if (e.key === 'Escape') show(-1)
       if (open < 0 && (e.key === 'ArrowDown' || e.key === 'ArrowRight')) spiral.current?.step(1)
       if (open < 0 && (e.key === 'ArrowUp' || e.key === 'ArrowLeft')) spiral.current?.step(-1)
@@ -85,7 +103,7 @@ export default function App() {
 
   return (
     <div className={`reel ${view}`}>
-      <nav>
+      <nav inert={open >= 0}>
         <a className="pill" href="/">
           3D lab
         </a>
@@ -102,7 +120,7 @@ export default function App() {
       </nav>
 
       {loaded && view === 'spiral' && (
-        <main className="stage">
+        <main className="stage" inert={open >= 0}>
           <h1 aria-label={person.name}>
             {person.name.split(' ').map((w, i) => (
               <span key={w} aria-hidden="true">
@@ -128,7 +146,7 @@ export default function App() {
       )}
 
       {loaded && view === 'list' && (
-        <main className="index">
+        <main className="index" inert={open >= 0}>
           <header>
             <h1>{sections.find(([id]) => id === section)![1]}</h1>
             <p>

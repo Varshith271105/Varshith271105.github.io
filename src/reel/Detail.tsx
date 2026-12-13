@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { achievements, education, experience, exploring, githubSnapshot, person, projects, skillGroups, type Project } from '../data/profile'
 import ContactForm from '../shared/ContactForm'
-import Drawing from './drawings'
+import Drawing, { DRAWINGS } from './drawings'
 import { entries, MED_FIGURE, type Entry } from './entries'
 
 const jobOf = (id: string) => experience.find((j) => j.org.toLowerCase().replace(/\s+/g, '-') === id)
@@ -23,10 +23,10 @@ function Stage({ e }: { e: Entry }) {
       </div>
     )
   if (project?.shots) return <img className="screen" src={project.shots[0].src} alt={project.shots[0].alt} />
-  if (project) return <Drawing name={e.id} />
+  if (project && DRAWINGS[e.id]) return <Drawing name={e.id} />
   return (
     <p className="giant">
-      {e.big}
+      {e.big ?? e.title}
       <span>{e.note}</span>
     </p>
   )
@@ -244,7 +244,7 @@ function Body({ id }: { id: string }) {
         >
           Copy address
         </button>
-        <a className="pill" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}`}>
+        <a className="pill" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}`} target="_blank" rel="noopener">
           Write in Gmail
         </a>
         <a className="pill" href={`mailto:${person.email}`}>

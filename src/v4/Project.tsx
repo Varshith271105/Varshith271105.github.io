@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Project as P } from '../data/profile'
 
-export default function Project({ p, highlight, reduced }: { p: P; highlight: boolean; reduced: boolean }) {
+export default function Project({ p, reduced }: { p: P; reduced: boolean }) {
   const [shot, setShot] = useState(0)
   const [step, setStep] = useState(-1)
   const [running, setRunning] = useState(false)
@@ -20,7 +20,7 @@ export default function Project({ p, highlight, reduced }: { p: P; highlight: bo
   }, [running, step, p.architecture.length, reduced])
 
   return (
-    <article id={`p-${p.slug}`} className={highlight ? 'project highlight' : 'project'}>
+    <article id={`p-${p.slug}`} className="project">
       <header>
         <h3>{p.name}</h3>
         <p className="meta">

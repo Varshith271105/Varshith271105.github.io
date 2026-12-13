@@ -1,5 +1,6 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { person, projects } from '../data/profile'
+import { facts, person, projects } from '../data/profile'
+import { setHash } from '../shared/history'
 import Panel from './Panel'
 import type { Rig } from './Lab'
 import { stations, type StationId } from './stations'
@@ -65,7 +66,17 @@ export default function App() {
   const go = useCallback((id: StationId | null) => {
     setActive(id)
     setEntered(true)
-    history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search)
+    setHash(id)
+  }, [])
+
+  useEffect(() => {
+    const back = () => {
+      const id = fromHash()
+      setActive(id)
+      if (id) setEntered(true)
+    }
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
   }, [])
 
   useEffect(() => {
@@ -77,7 +88,7 @@ export default function App() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, dialog')) return
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea, dialog')) return
       const i = stations.findIndex((s) => s.id === active)
       if (e.key === 'Escape') go(null)
       if (e.key === 'ArrowRight') go(stations[(i + 1) % stations.length].id)
@@ -128,7 +139,7 @@ export default function App() {
       {entered && !station && (
         <header className="intro">
           <h1>{person.name}</h1>
-          <p>AI engineer. RAG systems, MCP agents and LLM applications. AI intern at Aiden AI, {person.location}.</p>
+          <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job.role} at {facts.job.org}, {person.location}.</p>
           <p>Drag to look around. Select an object or a name to go there.</p>
           <p className="links">
             <button className="btn" onClick={() => go(stations[0].id)}>
@@ -165,7 +176,9 @@ export default function App() {
           <dl className="now">
             <div className="wide">
               <dt>Now</dt>
-              <dd>AI intern at Aiden AI</dd>
+              <dd>
+                {facts.job.role} at {facts.job.org}
+              </dd>
             </div>
             <div>
               <dt>Projects</dt>
@@ -173,11 +186,11 @@ export default function App() {
             </div>
             <div>
               <dt>LeetCode</dt>
-              <dd>750+</dd>
+              <dd>{facts.leetcode}</dd>
             </div>
             <div>
               <dt>CGPA</dt>
-              <dd>9.2</dd>
+              <dd>{facts.cgpa}</dd>
             </div>
           </dl>
         </>

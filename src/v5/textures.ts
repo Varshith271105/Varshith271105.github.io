@@ -5,7 +5,6 @@ export const images = new Map<string, HTMLImageElement>()
 
 export const SHOTS = [
   '/projects/cvcraft-dashboard.png',
-  '/projects/cvcraft-enhance-cv.png',
   '/projects/nidhi-daily.jpg',
   '/projects/nidhi-stats-pie.jpg',
   '/projects/nidhi-jar-road.jpg',

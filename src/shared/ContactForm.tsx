@@ -18,11 +18,10 @@ export default function ContactForm() {
     setBad(false)
     const body = encodeURIComponent(`${msg.trim()}\n\n${name.trim()}${from.trim() ? `\n${from.trim()}` : ''}`)
     const subject = encodeURIComponent(`Portfolio message from ${name.trim()}`)
-    window.location.href =
-      via === 'gmail'
-        ? `https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}&su=${subject}&body=${body}`
-        : `mailto:${person.email}?subject=${subject}&body=${body}`
-    setNote(via === 'gmail' ? 'Opening Gmail with your message filled in.' : 'Your email app should have opened. If nothing happened, use Gmail or copy the address.')
+    // Gmail gets its own tab, so the portfolio and the typed message stay put
+    if (via === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}&su=${subject}&body=${body}`, '_blank', 'noopener')
+    else window.location.href = `mailto:${person.email}?subject=${subject}&body=${body}`
+    setNote(via === 'gmail' ? 'Gmail is opening in a new tab with your message filled in.' : 'Your email app should have opened. If nothing happened, use Gmail or copy the address.')
   }
 
   const submit = (e: React.FormEvent) => {
