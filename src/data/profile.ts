@@ -262,10 +262,9 @@ export const builds = [
 /** Smaller work, listed after the five main projects. Descriptions follow each repository. */
 export const moreProjects: { name: string; text: string; stack: string; href: string; live?: string }[] = [
   { name: 'Prove', text: 'Turns research notes and results into a reviewed LaTeX paper with a bibliography. Builds on google-research/paper-orchestra.', stack: 'Python · TypeScript · Redis', href: 'https://github.com/Varshith271105/prove' },
-  { name: 'Sankalan', text: 'Research paper API: search, citations, recommendations, reviewers and trends from Semantic Scholar.', stack: 'Python · FastAPI', href: 'https://github.com/Varshith271105/Sankalan' },
-  { name: 'NSS KMIT website', text: "Website of the college's National Service Scheme chapter, built with two others.", stack: 'Next.js · TypeScript', href: 'https://github.com/Varshith271105/NSS_KMIT', live: 'https://nss-kmit.vercel.app' },
-  { name: 'NSS recruitment form', text: 'Online registration for new NSS volunteers, built with one other.', stack: 'React · Vite', href: 'https://github.com/Varshith271105/NSS_recruitments' },
-  { name: 'Sparky', text: 'Prototype AI shopping assistant with chat, voice and image search.', stack: 'Next.js · JavaScript', href: 'https://github.com/Varshith271105/sparky' },
+  { name: 'FloatChat', text: 'Ask questions about ARGO ocean data in plain language and get charts and summaries. Team project for Smart India Hackathon 2025.', stack: 'Python · RAG · Multi-agent', href: 'https://github.com/RiteshGadarla/Floatchat', live: 'https://youtu.be/qfIHBur1b4M' },
+  { name: 'Pharos', text: 'Finds an oil slick on satellite radar, works out when it was released and ranks the likely vessel. Team project for Smart India Hackathon 2026.', stack: 'Python · React', href: 'https://github.com/RiteshGadarla/Pharos' },
+  { name: 'Aletheia', text: 'Normalises logs of any format without losing data. Team project for Smart India Hackathon 2026.', stack: 'Go · Python · React', href: 'https://github.com/RiteshGadarla/Aletheia' },
 ]
 
 export const experience = [

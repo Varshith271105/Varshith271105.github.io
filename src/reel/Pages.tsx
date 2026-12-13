@@ -43,7 +43,7 @@ export function MoreProjects() {
               </a>
               {p.live && (
                 <a className="pill" href={p.live}>
-                  Live site
+                  {p.live.includes('youtu') ? 'Video demo' : 'Live site'}
                 </a>
               )}
             </p>
