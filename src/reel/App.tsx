@@ -12,13 +12,15 @@ const sections: [Group, string][] = [
   ['experience', 'Experience'],
   ['about', 'About me'],
 ]
+// a phone is too narrow for the spiral: it opens on the list, where every picture fills the width
+const narrow = window.matchMedia('(max-width: 52rem)').matches
 const total = entries.filter((e) => e.group === 'projects').length // projects come first
 const fromHash = () => entries.findIndex((e) => `#${e.id}` === location.hash)
 
 export default function App() {
   const [covers, setCovers] = useState<HTMLCanvasElement[] | null>(null)
   const [urls, setUrls] = useState<string[]>([])
-  const [layout, setLayout] = useState<'spiral' | 'list'>(reduced ? 'list' : 'spiral')
+  const [layout, setLayout] = useState<'spiral' | 'list'>(reduced || narrow ? 'list' : 'spiral')
   const [section, setSection] = useState<Group>(() => entries[fromHash()]?.group ?? 'projects')
   const view = section === 'projects' ? layout : 'list'
   const [front, setFront] = useState(0)
