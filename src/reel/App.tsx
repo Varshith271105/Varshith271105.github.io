@@ -23,10 +23,11 @@ export default function App() {
   const view = section === 'projects' ? layout : 'list'
   const [front, setFront] = useState(0)
   const [open, setOpen] = useState(fromHash)
-  const [count, setCount] = useState(reduced || location.hash ? 100 : 0)
+  // long enough to be seen, not flash past
+  const [waited, setWaited] = useState(reduced || !!location.hash)
   const canvas = useRef<HTMLCanvasElement>(null)
   const spiral = useRef<ReturnType<typeof createSpiral> | null>(null)
-  const loaded = !!covers && count >= 100
+  const loaded = !!covers && waited
   const opener = useRef<HTMLElement | null>(null)
 
   const show = (i: number) => {
@@ -57,10 +58,10 @@ export default function App() {
       setCovers(c)
       setUrls(c.map((x) => x.toDataURL('image/jpeg', 0.85)))
     })
-    const id = window.setInterval(() => setCount((n) => Math.min(100, n + 2)), 30)
+    const id = window.setTimeout(() => setWaited(true), 1400)
     return () => {
       live = false
-      window.clearInterval(id)
+      window.clearTimeout(id)
     }
   }, [])
 
@@ -186,8 +187,12 @@ export default function App() {
 
       {!loaded && (
         <div className="loading" role="status">
+          <div className="deck" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
           <span>{person.name}</span>
-          <strong>{count}</strong>
         </div>
       )}
     </div>

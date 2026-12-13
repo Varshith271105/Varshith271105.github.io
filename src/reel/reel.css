@@ -217,8 +217,14 @@ dialog .pill { color: #fff; }
 .btn.ghost { background: transparent; color: #121214; }
 .note { margin-top: 0.8rem; color: var(--soft); font-size: 0.95rem; }
 
-.loading { position: fixed; inset: 0; z-index: 20; display: flex; justify-content: space-between; align-items: flex-end; padding: 1.5rem; background: var(--black); }
-.loading strong { font-size: clamp(5rem, 24vw, 18rem); font-stretch: 122%; font-weight: 900; line-height: 0.8; font-variant-numeric: tabular-nums; }
+.loading { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 2.5rem; background: var(--black); font-weight: 700; }
+/* three project cards fan out and gather again */
+.deck { position: relative; width: 9rem; height: 6.4rem; }
+.deck i { position: absolute; inset: 0; border-radius: 12px; background: #2b4bff; transform-origin: 50% 160%; animation: fan 1.4s var(--slow) infinite alternate; }
+.deck i:nth-child(1) { --turn: -24deg; }
+.deck i:nth-child(2) { --turn: 0deg; background: #ff3d8b; }
+.deck i:nth-child(3) { --turn: 24deg; background: #ffb000; }
+@keyframes fan { from, 15% { rotate: 0deg; } 85%, to { rotate: var(--turn); } }
 
 @keyframes up { from { transform: translateY(105%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(50px); } }
@@ -260,6 +266,7 @@ dialog .pill { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .drawing path { stroke-dashoffset: 0; opacity: 1; }
+  .deck i { rotate: var(--turn); }
 }
 
 /* pages still scroll; the bar itself is never drawn, so it cannot cut into the layout */
