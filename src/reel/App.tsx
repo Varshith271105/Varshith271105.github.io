@@ -3,6 +3,7 @@ import { person } from '../data/profile'
 import { setHash } from '../shared/history'
 import Detail from './Detail'
 import { entries, paintCovers, type Group } from './entries'
+import { About, Experience } from './Pages'
 import { createSpiral } from './spiral'
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -12,7 +13,6 @@ const sections: [Group, string][] = [
   ['about', 'About me'],
 ]
 const total = entries.filter((e) => e.group === 'projects').length // projects come first
-const peersBefore = (i: number) => entries.slice(0, i).filter((e) => e.group === entries[i].group).length
 const fromHash = () => entries.findIndex((e) => `#${e.id}` === location.hash)
 
 export default function App() {
@@ -109,7 +109,14 @@ export default function App() {
         </a>
         <div className="toggle" role="group" aria-label="Section">
           {sections.map(([id, label]) => (
-            <button key={id} aria-pressed={section === id} onClick={() => setSection(id)}>
+            <button
+              key={id}
+              aria-pressed={section === id}
+              onClick={() => {
+                setSection(id)
+                window.scrollTo(0, 0)
+              }}
+            >
               {label}
             </button>
           ))}
@@ -145,22 +152,18 @@ export default function App() {
         </main>
       )}
 
-      {loaded && view === 'list' && (
+      {loaded && view === 'list' && section === 'projects' && (
         <main className="index" inert={open >= 0}>
           <header>
-            <h1>{sections.find(([id]) => id === section)![1]}</h1>
-            <p>
-              {person.about}
-            </p>
-            {section === 'projects' && (
-              <button className="pill" onClick={() => setLayout('spiral')}>
-                Spiral view
-              </button>
-            )}
+            <h1>Projects</h1>
+            <p>{person.about}</p>
+            <button className="pill" onClick={() => setLayout('spiral')}>
+              Spiral view
+            </button>
           </header>
           <ul>
-            {entries.map((e, i) => e.group === section && (
-              <li key={e.id} style={{ animationDelay: `${peersBefore(i) * 0.1}s` }}>
+            {entries.map((e, i) => e.group === 'projects' && (
+              <li key={e.id} style={{ animationDelay: `${i * 0.1}s` }}>
                 <button onClick={() => show(i)}>
                   <span className="frame">{urls[i] && <img src={urls[i]} alt="" />}</span>
                   <strong>{e.title}</strong>
@@ -170,6 +173,12 @@ export default function App() {
             ))}
           </ul>
         </main>
+      )}
+
+      {loaded && section !== 'projects' && (
+        <div inert={open >= 0}>
+          {section === 'experience' ? <Experience /> : <About contact={() => show(entries.findIndex((e) => e.id === 'contact'))} />}
+        </div>
       )}
 
       {open >= 0 && <Detail index={open} covers={urls} open={show} close={() => show(-1)} />}

@@ -137,7 +137,7 @@ function ProjectBody({ p }: { p: Project }) {
   )
 }
 
-function Body({ id }: { id: string }) {
+export function Body({ id }: { id: string }) {
   const [copied, setCopied] = useState('')
   const project = projects.find((p) => p.slug === id)
   if (project) return <ProjectBody p={project} />
@@ -179,7 +179,9 @@ function Body({ id }: { id: string }) {
             </section>
           ))}
         </div>
-        <div className="story">
+        <details className="more">
+          <summary>Exploring now and GitHub</summary>
+          <div className="story">
           <Block title="Exploring now">
             {exploring.map((x) => (
               <p key={x.title}>
@@ -199,7 +201,8 @@ function Body({ id }: { id: string }) {
               ))}
             </ul>
           </Block>
-        </div>
+          </div>
+        </details>
       </>
     )
   if (id === 'honours')
@@ -301,9 +304,11 @@ export default function Detail({ index, covers, open, close }: { index: number; 
         ✕
       </button>
       <article className="sheet" key={e.id}>
-        <div className={`hero ${e.group}`}>
-          <Stage e={e} />
-        </div>
+        {e.group === 'projects' && (
+          <div className="hero">
+            <Stage e={e} />
+          </div>
+        )}
         {e.id === 'macro-equi-diff' && (
           <p className="credit">
             Redrawn from Figure 1 of our <a href={person.preprint}>bioRxiv preprint</a>. <a href={MED_FIGURE}>Open full size</a>

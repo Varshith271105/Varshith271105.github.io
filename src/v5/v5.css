@@ -54,6 +54,8 @@ nav button[aria-current='true'] { background: var(--c); color: var(--night); }
 .panel { position: fixed; right: 0; top: 0; bottom: 4.2rem; width: min(35rem, 46%); z-index: 1200; overflow-y: auto; overscroll-behavior: contain; background: rgb(17 14 50 / 0.96); border-left: 1px solid var(--line); animation: slide 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .panel-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.8rem 1.4rem; background: var(--panel); border-bottom: 1px solid var(--line); }
 .panel-bar span { display: flex; gap: 0.4rem; }
+.swipe { display: none; margin: 0.6rem 0 -0.8rem; text-align: center; font-size: 0.82rem; color: var(--muted); }
+@media (pointer: coarse) { .swipe { display: block; } }
 .panel-body { padding: 1.4rem; animation: in 0.5s 0.15s both; }
 .panel-body h2, .panel-body h3:first-child { font-size: 2.2rem; }
 .panel-body h2::after, .project header h3::after { content: ''; display: block; width: 3.5rem; height: 5px; margin-top: 0.6rem; border-radius: 9px; background: var(--c); box-shadow: 0 0 16px var(--c); }

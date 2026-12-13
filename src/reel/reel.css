@@ -71,7 +71,6 @@ nav > :last-child { justify-self: end; }
 .sheet .pill.solid:hover { background: #2b4bff; border-color: #2b4bff; }
 
 .hero { display: grid; place-items: center; min-height: 82vh; padding: clamp(1rem, 6vw, 5rem); background: color-mix(in srgb, var(--c) 26%, #e9e9e5); }
-.hero.experience, .hero.about { min-height: 58vh; }
 .hero > * { animation: pop 1.3s 0.35s var(--slow) both; }
 .hero .screen { width: min(62rem, 100%); max-height: 68vh; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.2)); }
 .duo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(1rem, 4vw, 4rem); }
@@ -114,7 +113,9 @@ nav > :last-child { justify-self: end; }
 .steps.tall li { flex-basis: 22rem; align-items: flex-start; }
 
 .more { margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
-.more summary { cursor: pointer; padding: 1.2rem 0; font-size: 1.3rem; font-weight: 500; }
+.more summary { display: inline-block; list-style: none; cursor: pointer; margin: 1.2rem 0; border: 1px solid #121214; border-radius: 99px; padding: 0.5rem 1.2rem; font-weight: 600; }
+.more summary::after { content: ' +'; }
+.more[open] summary::after { content: ' \2212'; }
 .more .facts { margin: clamp(2rem, 5vw, 4rem) 0 0; }
 
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); }
@@ -138,6 +139,24 @@ dialog .pill { color: #fff; }
 .timeline li > span { color: var(--soft); }
 .timeline h3 { margin-bottom: 0.4rem; }
 .email { font-size: clamp(1.6rem, 5vw, 4rem); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+
+/* Experience and About me, laid out on one page */
+.reel.list nav { inset: 0 0 auto; padding: 0.7rem 1.2rem; background: var(--black); border-bottom: 1px solid var(--line); }
+.page { max-width: 68rem; margin: 6rem auto 3rem; animation: fade 0.6s both; }
+.page .paper { padding: clamp(1.8rem, 5vw, 4rem) clamp(1.1rem, 5vw, 4rem); }
+.page h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1rem; }
+.page h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+.page .lead { max-width: 46rem; }
+.page .numbers { margin: 2rem 0 0; }
+.page .numbers strong { font-size: clamp(2.4rem, 6vw, 3.6rem); margin-bottom: 0.3rem; }
+.page .cards { margin: 0; }
+.page .cards section { border: 1px solid var(--rule); }
+.page .more { margin-top: 0.6rem; border: 0; }
+.page .score { font-size: 2.2rem; margin-bottom: 0.8rem; }
+.page .actions { margin: 2.5rem 0 0; }
+.part { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 2rem; }
+.part h2 { margin-bottom: 1rem; }
+.place { color: var(--soft); margin-top: -0.6rem; }
 
 /* what comes after the sheet: the next one, half in view */
 .next { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; height: 22rem; overflow: hidden; border: 0; background: none; padding: 4rem 1rem 0; text-align: center; }
@@ -175,9 +194,11 @@ dialog .pill { color: #fff; }
   .switch { right: auto; left: 50%; translate: -50% 0; bottom: 6rem; }
   .who { left: 1rem; right: 1rem; max-width: none; bottom: auto; top: 6.8rem; text-align: center; }
   .index { padding-top: 9rem; }
+  .reel.list nav { padding: 0.6rem 0.7rem; }
+  .page { margin: 7.4rem 0.5rem 1rem; }
   .index ul { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .index li:nth-of-type(even) { translate: none; }
-  .hero, .hero.experience, .hero.about { min-height: 0; padding: 4.5rem 0.6rem 1.5rem; }
+  .hero { min-height: 0; padding: 4.5rem 0.6rem 1.5rem; }
   .hero .screen { max-height: none; }
   .diagram { padding: 0.4rem; overflow: visible; }
   .numbers { gap: 1.2rem 2rem; }

@@ -34,6 +34,7 @@ export default function App() {
   const rig = useRef<Rig>({ orbit: 0, lift: 0, dragged: 0 })
   const labels = useRef(new Map<string, HTMLElement>())
   const panel = useRef<HTMLElement>(null)
+  const touch = useRef({ x: 0, y: 0 })
   const total = SHOTS.length + 1
   const ready = done >= total
 
@@ -93,7 +94,21 @@ export default function App() {
   const station = stations[i]
 
   return (
-    <div className={`app${station ? ' open' : ''}${params.has('card') ? ' card' : ''}`}>
+    <div
+      className={`app${station ? ' open' : ''}${params.has('card') ? ' card' : ''}`}
+      // on touch screens, swiping sideways inside a station walks to its neighbour
+      onTouchStart={(e) => {
+        const t = e.touches[0]
+        // a second finger, a form field or an enlarged picture means this is not a swipe
+        const skip = e.touches.length > 1 || (e.target as HTMLElement).closest('input, textarea, dialog')
+        touch.current = { x: skip ? NaN : t.clientX, y: t.clientY }
+      }}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - touch.current.x
+        const dy = e.changedTouches[0].clientY - touch.current.y
+        if (station && Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) go(stations[(i + (dx < 0 ? 1 : stations.length - 1)) % stations.length].id)
+      }}
+    >
       {ready && (
         <Boundary>
           <Suspense fallback={null}>
@@ -223,6 +238,7 @@ export default function App() {
               </button>
             </span>
           </div>
+          <p className="swipe">Swipe left or right to move on</p>
           <div className="panel-body" key={station.id} style={{ '--c': station.color } as React.CSSProperties}>
             <Panel station={station} go={go} />
           </div>
