@@ -353,7 +353,6 @@ export const githubSnapshot = {
     { name: 'Dockerfile', count: 1 },
   ],
   selected: [
-    { name: 'Macformer', lang: 'Python', pushed: 'Oct 2026', note: 'Fork. Macrocyclization of linear molecules.', href: 'https://github.com/Varshith271105/Macformer' },
     { name: 'resume-enhancement', lang: 'Python', pushed: 'Mar 2026', note: 'CVCraft, Vertex AI resume platform.', href: 'https://github.com/Varshith271105/resume-enhancement' },
     { name: 'M_ED', lang: 'Python', pushed: 'Jan 2026', note: 'Macro-Equi-Diff framework.', href: 'https://github.com/Varshith271105/M_ED' },
     { name: 'medical-annotation', lang: 'JavaScript', pushed: 'Nov 2025', note: 'Medical image annotation app.', href: 'https://github.com/Varshith271105/medical-annotation' },
