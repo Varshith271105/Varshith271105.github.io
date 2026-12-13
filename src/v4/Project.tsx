@@ -114,7 +114,7 @@ export default function Project({ p, reduced }: { p: P; reduced: boolean }) {
         </ol>
       </div>
 
-      {p.shots && (
+      {!!p.shots?.length && (
         <div className="gallery">
           <button className="shot" onClick={() => zoom.current?.showModal()} aria-label={`Enlarge: ${p.shots[shot].alt}`}>
             <img src={p.shots[shot].src} alt={p.shots[shot].alt} loading="lazy" />

@@ -19,10 +19,10 @@ function Stage({ e }: { e: Entry }) {
     return (
       <div className="duo">
         <img src={e.logo.replace('-still', '')} alt={`${e.title} logo`} />
-        <img src={e.shot} alt={`${e.title} home screen (sample data)`} />
+        {e.shot && <img src={e.shot} alt={`${e.title} home screen (sample data)`} />}
       </div>
     )
-  if (project?.shots) return <img className="screen" src={project.shots[0].src} alt={project.shots[0].alt} />
+  if (project?.shots?.length) return <img className="screen" src={project.shots[0].src} alt={project.shots[0].alt} />
   if (project && DRAWINGS[e.id]) return <Drawing name={e.id} />
   return (
     <p className="giant">

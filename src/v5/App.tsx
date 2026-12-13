@@ -139,7 +139,7 @@ export default function App() {
       {entered && !station && (
         <header className="intro">
           <h1>{person.name}</h1>
-          <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job.role} at {facts.job.org}, {person.location}.</p>
+          <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.</p>
           <p>Drag to look around. Select an object or a name to go there.</p>
           <p className="links">
             <button className="btn" onClick={() => go(stations[0].id)}>
@@ -174,24 +174,30 @@ export default function App() {
             ))}
           </section>
           <dl className="now">
-            <div className="wide">
-              <dt>Now</dt>
-              <dd>
-                {facts.job.role} at {facts.job.org}
-              </dd>
-            </div>
+            {facts.job && (
+              <div className="wide">
+                <dt>Now</dt>
+                <dd>
+                  {facts.job.role} at {facts.job.org}
+                </dd>
+              </div>
+            )}
             <div>
               <dt>Projects</dt>
               <dd>{projects.length}</dd>
             </div>
-            <div>
-              <dt>LeetCode</dt>
-              <dd>{facts.leetcode}</dd>
-            </div>
-            <div>
-              <dt>CGPA</dt>
-              <dd>{facts.cgpa}</dd>
-            </div>
+            {facts.leetcode && (
+              <div>
+                <dt>LeetCode</dt>
+                <dd>{facts.leetcode}</dd>
+              </div>
+            )}
+            {facts.cgpa && (
+              <div>
+                <dt>CGPA</dt>
+                <dd>{facts.cgpa}</dd>
+              </div>
+            )}
           </dl>
         </>
       )}

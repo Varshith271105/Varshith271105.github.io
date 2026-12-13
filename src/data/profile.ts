@@ -382,7 +382,8 @@ export const exploring = [
 
 /** Short forms for the summary cards, read from the lists above. */
 export const facts = {
-  job: experience[0], // newest first
-  cgpa: education[0].score.match(/[\d.]+/)![0],
-  leetcode: achievements.find((a) => a.where === 'LeetCode')!.title.split(' ')[0],
+  // any of these can be missing after an edit, so callers must cope with undefined
+  job: experience.at(0), // newest first
+  cgpa: education.at(0)?.score.match(/[\d.]+/)?.[0],
+  leetcode: achievements.find((a) => a.where === 'LeetCode')?.title.match(/\d[\d,]*\+?/)?.[0],
 }

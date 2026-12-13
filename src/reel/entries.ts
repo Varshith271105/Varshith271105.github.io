@@ -21,14 +21,14 @@ const jobs: Record<string, { color: string; ink: string; big: string; note: stri
 export const MED_FIGURE = '/projects/med-architecture.svg'
 
 export const entries: Entry[] = [
-  ...projects.map((p, i) => ({ group: 'projects' as const, tag: `Project ${i + 1} of ${projects.length}`, logo: p.slug === 'nidhi' ? '/projects/nidhi-logo-still.svg' : undefined, fit: p.slug === 'macro-equi-diff', id: p.slug, title: p.name, kind: p.tag, year: p.period, color: look[p.slug]?.[0] ?? '#2c2668', ink: look[p.slug]?.[1] ?? '#ffffff', shot: p.slug === 'macro-equi-diff' ? MED_FIGURE : p.shots?.[0].src })),
+  ...projects.map((p, i) => ({ group: 'projects' as const, tag: `Project ${i + 1} of ${projects.length}`, logo: p.slug === 'nidhi' ? '/projects/nidhi-logo-still.svg' : undefined, fit: p.slug === 'macro-equi-diff', id: p.slug, title: p.name, kind: p.tag, year: p.period, color: look[p.slug]?.[0] ?? '#2c2668', ink: look[p.slug]?.[1] ?? '#ffffff', shot: p.slug === 'macro-equi-diff' ? MED_FIGURE : p.shots?.[0]?.src })),
   ...experience.map((j) => {
     const id = j.org.toLowerCase().replace(/\s+/g, '-')
     return { group: 'experience' as const, tag: 'Experience', id, title: j.org, kind: j.role, year: j.period, ...(jobs[id] ?? { color: '#2c2668', ink: '#ffffff', big: j.org, note: j.role }) }
   }),
   { group: 'about', tag: 'About me', id: 'skills', title: 'Skills', kind: 'Toolbox', year: '2023 – 2026', color: '#ffffff', ink: '#0b0b0c', big: 'Python', note: 'PyTorch, FastAPI, React, Qdrant and more' },
   { group: 'about', tag: 'About me', id: 'honours', title: 'Honours', kind: `${achievements.length} milestones`, year: '2024 – 2026', color: '#ffd400', ink: '#1b1600', big: facts.leetcode, note: 'LeetCode problems, hackathons, a preprint' },
-  { group: 'about', tag: 'About me', id: 'education', title: 'Education', kind: 'B.Tech CSE', year: education[0].period, color: '#1b1b20', ink: '#ffffff', big: facts.cgpa, note: 'CGPA out of 10, KMIT Hyderabad' },
+  { group: 'about', tag: 'About me', id: 'education', title: 'Education', kind: 'B.Tech CSE', year: education.at(0)?.period ?? '', color: '#1b1b20', ink: '#ffffff', big: facts.cgpa, note: 'CGPA out of 10, KMIT Hyderabad' },
   { group: 'about', tag: 'About me', id: 'contact', title: 'Contact', kind: 'Say hello', year: 'Hyderabad', color: '#e8ff00', ink: '#0b0b0c', big: 'Hello.', note: 'Email, LinkedIn, GitHub' },
 ]
 

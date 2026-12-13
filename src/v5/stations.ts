@@ -12,9 +12,9 @@ export const stations: Station[] = [
   { id: 'med', label: 'Macro-Equi-Diff', sign: 'MED LAB', color: '#ff4fa3', line: 'Diffusion that closes molecular rings.', slug: 'macro-equi-diff' },
   { id: 'jewelry', label: 'Sketch to Jewelry', sign: 'ATELIER', color: '#ffd76a', line: 'A sketch goes in, gold comes out.', slug: 'sketch-to-jewelry' },
   { id: 'medical', label: 'Medical Imaging', sign: 'SCANNER', color: '#6ad0ff', line: 'Highlights the regions worth a look.', slug: 'medical-annotation' },
-  { id: 'experience', label: 'Experience', sign: 'WORK', color: '#8b6cff', line: `${experience[0].org} now. ${experience[1].org} before.` },
+  { id: 'experience', label: 'Experience', sign: 'WORK', color: '#8b6cff', line: experience.slice(0, 2).map((j, i) => `${j.org} ${i ? 'before' : 'now'}.`).join(' ') },
   { id: 'skills', label: 'Skills and GitHub', sign: 'TOOLBOX', color: '#4dffc3', line: 'Everything in the toolbox.' },
-  { id: 'awards', label: 'Awards and study', sign: 'TROPHIES', color: '#ff7a59', line: `Hackathons, a preprint, a ${facts.cgpa} CGPA.` },
+  { id: 'awards', label: 'Awards and study', sign: 'TROPHIES', color: '#ff7a59', line: `Hackathons, a preprint${facts.cgpa ? `, a ${facts.cgpa} CGPA` : ''}.` },
   { id: 'contact', label: 'Contact', sign: 'SAY HELLO', color: '#ff5ce1', line: 'Send a signal.' },
 ]
 

@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { experience } from '../data/profile'
 import { card, keycap, shot } from './textures'
 import type { StationId } from './stations'
 
@@ -235,6 +236,12 @@ function Medical({ still }: { still: boolean }) {
   )
 }
 
+// one tower per recent job, newest on the left
+const TOWERS = [
+  { x: -1.1, h: 3.6, color: '#8b6cff' },
+  { x: 1.1, h: 2.9, color: '#ff4fa3' },
+]
+
 function Experience({ still }: { still: boolean }) {
   const leds = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
@@ -243,19 +250,18 @@ function Experience({ still }: { still: boolean }) {
   })
   return (
     <group>
-      {[
-        { x: -1.1, h: 3.6, color: '#8b6cff', name: 'Aiden AI', role: 'AI Intern' },
-        { x: 1.1, h: 2.9, color: '#ff4fa3', name: 'Drugparadigm', role: 'Research' },
-      ].map((t) => (
+      {TOWERS.map((t, n) => (
         <group key={t.x} position={[t.x, 0, 0]}>
           <Box size={[1.7, t.h, 1.1]} at={[0, t.h / 2, 0]} color={DARK} metal={0.7} />
           {Array.from({ length: Math.floor(t.h / 0.45) - 3 }, (_, i) => (
             <Box key={i} size={[1.45, 0.26, 0.06]} at={[0, 0.35 + i * 0.42, 0.56]} color={MID} />
           ))}
-          <mesh position={[0, t.h - 0.55, 0.57]}>
-            <planeGeometry args={[1.45, 0.75]} />
-            <meshBasicMaterial map={keycap(t.name, t.color)} toneMapped={false} color="#d8d8e0" />
-          </mesh>
+          {experience[n] && (
+            <mesh position={[0, t.h - 0.55, 0.57]}>
+              <planeGeometry args={[1.45, 0.75]} />
+              <meshBasicMaterial map={keycap(experience[n].org, t.color)} toneMapped={false} color="#d8d8e0" />
+            </mesh>
+          )}
           <Light size={[1.7, 0.06, 1.1]} at={[0, t.h + 0.02, 0]} color={t.color} />
         </group>
       ))}
