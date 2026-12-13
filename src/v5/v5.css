@@ -44,6 +44,7 @@ img { max-width: 100%; display: block; }
 .side > * { pointer-events: auto; }
 .intro { animation: in 0.7s 0.5s both; }
 .intro h1 { font-size: clamp(2.4rem, min(4.6vw, 8vh), 4.2rem); letter-spacing: -0.035em; line-height: 0.95; text-shadow: 0 2px 24px var(--night); }
+.intro .key { display: none; }
 .intro > p { text-shadow: 0 1px 8px var(--night), 0 0 20px var(--night); font-weight: 500; }
 nav { position: fixed; inset: auto 0.5rem 0.8rem; margin: 0 auto; width: max-content; z-index: 1300; display: flex; gap: 0.1rem; max-width: calc(100% - 1rem); overflow-x: auto; scrollbar-width: none; background: rgb(20 17 58 / 0.94); border: 1px solid var(--line); border-radius: 99px; padding: 0.3rem; }
 nav button { flex: none; background: none; border: 0; border-radius: 99px; padding: 0.35rem 0.6rem; font-size: 0.85rem; font-weight: 650; }
@@ -97,9 +98,6 @@ dialog::backdrop { background: rgb(5 4 18 / 0.88); }
 .form .wide { grid-column: 1 / -1; }
 .note { margin-top: 0.5rem; color: var(--muted); }
 
-.gate { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; padding: 1.5rem; background: radial-gradient(circle at 50% 120%, #3a1f86, var(--night) 62%); }
-.gate h1 { font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.035em; line-height: 0.95; max-width: 12ch; }
-.gate p { font-size: 1.2rem; margin: 0; }
 .bar { width: min(22rem, 70vw); height: 8px; border-radius: 99px; background: #241f57; overflow: hidden; }
 .bar i { display: block; height: 100%; transform-origin: left; transition: transform 0.4s; background: #35e0ff; }
 .fallback { position: fixed; inset: 40% 1rem auto; text-align: center; }
@@ -125,7 +123,7 @@ dialog::backdrop { background: rgb(5 4 18 / 0.88); }
 /* the box replaces the bottom dock until a station is open */
 .app:not(.open) nav { display: none; }
 /* short screens: drop the hint first, then swap the box for the bottom dock */
-@media (min-width: 900px) and (max-height: 700px) { .intro > p:nth-of-type(2) { display: none; } }
+@media (min-width: 900px) and (max-height: 700px) { .intro .hint { display: none; } }
 @media (max-height: 560px) { .directory { display: none; } .app:not(.open) nav { display: flex; } }
 
 @media (max-width: 899px) {
@@ -134,17 +132,18 @@ dialog::backdrop { background: rgb(5 4 18 / 0.88); }
   .side { inset: 0.8rem 0.6rem 0.6rem; width: auto; }
   .panel { transition: top 0.3s; }
   .panel.up { top: 0; }
-  .intro > p:not(.links) { display: none; }
+  .intro .hint { display: none; }
   .directory, .now { display: none; }
   .app:not(.open) nav { display: flex; }
   nav button { min-height: 2.5rem; font-size: 0.95rem; }
   .intro h1 { font-size: 2.2rem; }
+  .intro .key { display: block; color: var(--muted); }
   .intro > p { font-size: 0.92rem; margin-bottom: 0.5rem; }
   .labels button { font-size: 0.68rem; padding: 0.05rem 0.4rem; border-width: 1px; }
   .bubble { display: none; }
   .form { grid-template-columns: 1fr; }
 }
-@media (max-height: 500px) { .intro > p:not(.links) { display: none; } }
+@media (max-height: 500px) { .intro .hint, .intro .key { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

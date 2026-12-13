@@ -12,7 +12,7 @@ import { PROPS, Rod, neon } from './props'
 import { RADIUS, angleOf, stations, type StationId } from './stations'
 import { face, glow, sign, sky } from './textures'
 
-export type Rig = { orbit: number; lift: number; dragged: number; entered: boolean }
+export type Rig = { orbit: number; lift: number; dragged: number }
 
 type Props = {
   active: StationId | null
@@ -248,18 +248,18 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
     const panel = open && !narrow ? Math.min(560, size.width * 0.46) : 0
     const free = (size.width - panel) / (size.height * (open && narrow ? 0.45 : 1))
     const fit = Math.max(1, (open ? 1.05 : 1.55) / free) * (open && narrow ? 1.35 : 1)
-    if (!open && state.entered && !reduced && !state.dragged) state.orbit += dt * 0.045
+    if (!open && !reduced && !state.dragged) state.orbit += dt * 0.045
     const portrait = narrow && size.height > size.width
     const fov = portrait ? 52 : 38
     ;(camera as THREE.PerspectiveCamera).fov = fov // applied by setViewOffset below
     const tan = Math.tan((fov * Math.PI) / 360)
     const near = Math.max(12, (3.7 * size.height) / (tan * size.width)) // one station across the screen
-    let goal = { angle: -1.4, radius: 58, y: 40, tr: 0, ty: 1, ox: 0, oy: 0 }
+    let goal
     if (open) {
       goal = portrait
         ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 1.9, ox: 0, oy: size.height * 0.29 }
         : { angle: angleOf(i), radius: RADIUS + 10 * fit, y: 4.4 + 1.4 * (fit - 1), tr: RADIUS, ty: 1.9, ox: panel / 2, oy: narrow ? size.height * 0.25 : 0 }
-    } else if (state.entered) {
+    } else {
       // the whole disc, inside whatever the text and the dock leave free
       const box = (q: string) => document.querySelector(q)?.getBoundingClientRect()
       const dock = box('nav')
@@ -296,7 +296,7 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
       const y = ((1 - p.y) / 2) * size.height
       const near = camera.position.distanceTo(spot(angleOf(n), RADIUS, 2))
       // a sideways phone has no room for them; the dock names every station
-      const show = !open && state.entered && p.z < 1 && size.height > 500
+      const show = !open && p.z < 1 && size.height > 500
       el.style.transform = `translate(-50%,-50%) translate(${x}px, ${y}px) scale(${narrow ? 1 : Math.max(0.72, Math.min(1.05, 30 / near))})`
       el.style.zIndex = String(Math.round(1000 - near * 10))
       el.style.visibility = show ? 'visible' : 'hidden'
@@ -326,13 +326,13 @@ function Sign({ text, color, hot, mode }: { text: string; color: string; hot: bo
 }
 
 /** Grows out of the floor when the visitor enters, and lifts when pointed at. */
-function Stop({ index, hot, entered, reduced, children }: { index: number; hot: boolean; entered: Props['rig']; reduced: boolean; children: ReactNode }) {
+function Stop({ index, hot, reduced, children }: { index: number; hot: boolean; reduced: boolean; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null)
   const since = useRef(0)
   useFrame(({ size }, dt) => {
     const g = ref.current
     if (!g) return
-    if (entered.current!.entered) since.current += Math.min(dt, 0.05)
+    since.current += Math.min(dt, 0.05)
     const u = reduced ? 1 : Math.min(1, Math.max(0, (since.current - 0.25 - index * 0.14) / 0.7))
     // overshoot a little, then settle
     const grow = u === 0 ? 0.001 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2
@@ -411,7 +411,7 @@ function World(props: Props) {
                 <ringGeometry args={[2.5, 2.58, 6]} />
                 <meshBasicMaterial color={neon(s.color, hot ? 2.6 : 1.4)} toneMapped={false} />
               </mesh>
-              <Stop index={i} hot={hot} entered={rig} reduced={reduced}>
+              <Stop index={i} hot={hot} reduced={reduced}>
                 <Prop still={reduced} />
                 <Sign text={s.sign} color={s.color} hot={hot} mode={!active ? 'all' : active === s.id ? 'mine' : 'other'} />
               </Stop>

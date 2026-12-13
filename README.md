@@ -22,7 +22,7 @@ Two views of the same work, built with Vite, React, TypeScript and Three.js (Rea
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173  (add ?skipintro to skip the loader)
+npm run dev        # http://localhost:5173
 npm run typecheck
 npm run lint
 npm run build      # outputs dist/

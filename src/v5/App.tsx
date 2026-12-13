@@ -30,9 +30,8 @@ const fromHash = () => stations.find((s) => `#${s.id}` === location.hash)?.id ??
 
 export default function App() {
   const [done, setDone] = useState(0)
-  const [entered, setEntered] = useState(params.has('skipintro') || !!location.hash)
   const [active, setActive] = useState<StationId | null>(fromHash)
-  const rig = useRef<Rig>({ orbit: 0, lift: 0, dragged: 0, entered })
+  const rig = useRef<Rig>({ orbit: 0, lift: 0, dragged: 0 })
   const labels = useRef(new Map<string, HTMLElement>())
   const panel = useRef<HTMLElement>(null)
   const total = SHOTS.length + 1
@@ -59,22 +58,13 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
-    rig.current.entered = entered
-  }, [entered])
-
   const go = useCallback((id: StationId | null) => {
     setActive(id)
-    setEntered(true)
     setHash(id)
   }, [])
 
   useEffect(() => {
-    const back = () => {
-      const id = fromHash()
-      setActive(id)
-      if (id) setEntered(true)
-    }
+    const back = () => setActive(fromHash())
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
   }, [])
@@ -137,14 +127,21 @@ export default function App() {
         </p>
       </div>
 
-      {entered && !station && (
+      {!station && (
         <>
           {/* one column, so the box can never sit on top of the introduction */}
           <div className="side">
             <header className="intro">
               <h1>{person.name}</h1>
-              <p>AI engineer. RAG systems, MCP agents and LLM applications. {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.</p>
-              <p>Drag to look around. Select an object or a name to go there.</p>
+              <p>
+                {person.role}. {person.headline} {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.
+              </p>
+              {/* small screens have no room for the "Now" card, so its numbers go here */}
+              <p className="key">
+                {[`${projects.length} projects`, facts.leetcode && `LeetCode ${facts.leetcode}`, facts.cgpa && `CGPA ${facts.cgpa}`].filter(Boolean).join(' · ')}
+              </p>
+              <p className="hint">Drag to look around. Select an object or a name to go there.</p>
+              {!ready && <p role="status">Powering up the lab…</p>}
               <p className="links">
                 <button className="btn" onClick={() => go(stations[0].id)}>
                   Take me through
@@ -234,29 +231,13 @@ export default function App() {
         </aside>
       )}
 
-      {entered && (
-        <nav aria-label="Stations">
-          {stations.map((s) => (
-            <button key={s.id} style={{ '--c': s.color } as React.CSSProperties} aria-current={s.id === active} onClick={() => go(s.id)}>
-              {s.label}
-            </button>
-          ))}
-        </nav>
-      )}
-
-      {!entered && (
-        <div className="gate">
-          <h1>{person.name}</h1>
-          <p>An AI engineer's lab. Every object is something I built.</p>
-          <span className="bar">
-            <i style={{ transform: `scaleX(${Math.min(1, done / total)})` }} />
-          </span>
-          <button className="btn" disabled={!ready} onClick={() => setEntered(true)}>
-            {ready ? 'Enter the lab' : 'Powering up…'}
+      <nav aria-label="Stations">
+        {stations.map((s) => (
+          <button key={s.id} style={{ '--c': s.color } as React.CSSProperties} aria-current={s.id === active} onClick={() => go(s.id)}>
+            {s.label}
           </button>
-          <a href={TEXT}>Skip to the text version</a>
-        </div>
-      )}
+        ))}
+      </nav>
     </div>
   )
 }
