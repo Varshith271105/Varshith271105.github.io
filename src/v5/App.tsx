@@ -133,9 +133,7 @@ export default function App() {
           <div className="side">
             <header className="intro">
               <h1>{person.name}</h1>
-              <p>
-                {person.role}. {person.headline} {facts.job && `${facts.job.role} at ${facts.job.org}, `}{person.location}.
-              </p>
+              <p>{person.about}</p>
               {/* small screens have no room for the "Now" card, so its numbers go here */}
               <p className="key">
                 {[`${projects.length} projects`, facts.leetcode && `LeetCode ${facts.leetcode}`, facts.cgpa && `CGPA ${facts.cgpa}`].filter(Boolean).join(' · ')}

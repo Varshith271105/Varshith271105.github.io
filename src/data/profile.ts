@@ -7,6 +7,8 @@ export const person = {
   headline: 'RAG systems, MCP agents and LLM applications.',
   email: 'varshu271105@gmail.com',
   location: 'Hyderabad, India',
+  about:
+    'I am a computer science student at KMIT, Hyderabad, and an AI Intern at Aiden AI, building RAG systems, MCP agents and LLM applications. Earlier, at Drugparadigm, I led a pipeline that generates drug molecules.',
   github: 'https://github.com/Varshith271105',
   linkedin: 'https://www.linkedin.com/in/kvarshithreddy2711',
   preprint: 'https://www.biorxiv.org/cgi/content/short/2026.02.05.703948v1',

@@ -129,7 +129,7 @@ export default function App() {
             ))}
           </h1>
           <canvas ref={canvas} aria-label="Spiral of work. Use the list view to read it as text." />
-          <p className="who"><strong>{person.name}</strong><br />AI engineer building RAG systems, MCP agents and LLM applications. {person.location}.</p>
+          <p className="who"><strong>{person.name}</strong><br />{person.about}</p>
           <p className="cue">Scroll or drag to spin</p>
           <button className="pill switch" onClick={() => setLayout('list')}>
             List view
@@ -150,7 +150,7 @@ export default function App() {
           <header>
             <h1>{sections.find(([id]) => id === section)![1]}</h1>
             <p>
-              {person.name}. AI engineer building RAG systems, MCP agents and LLM applications. {person.location}.
+              {person.about}
             </p>
             {section === 'projects' && (
               <button className="pill" onClick={() => setLayout('spiral')}>
