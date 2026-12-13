@@ -328,13 +328,14 @@ export const education = [
   },
 ]
 
-export const achievements: { title: string; where: string; note: string; kind: string; href?: string; image?: string }[] = [
+export const achievements: { title: string; where: string; note: string; kind: string; href?: string; image?: string; slide?: string }[] = [
   {
     title: 'Grand Finale waitlist',
     where: 'Smart India Hackathon 2025',
     note: 'Our team was waitlisted for the Grand Finale with VishwaChakra, a web and AR/VR platform that sizes ancient Indian astronomical instruments for any location in India.',
     kind: 'Hackathon',
-    image: '/awards/sih-2025.webp',
+    image: '/awards/sih-mail.webp',
+    slide: '/awards/sih-2025.webp',
   },
   {
     title: 'Second Runners-up',

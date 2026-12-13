@@ -168,6 +168,13 @@ export function About({ contact, open }: { contact: () => void; open: (slug: str
             <h3>{a.title}</h3>
             {a.href ? <a href={a.href}>{a.where}</a> : <span>{a.where}</span>}
             <p>{a.note}</p>
+            {a.slide && (
+              <p>
+                <a className="pill" href={a.slide} target="_blank" rel="noopener">
+                  See our technical approach
+                </a>
+              </p>
+            )}
           </li>
         ))}
       </ul>
