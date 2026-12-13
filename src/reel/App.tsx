@@ -1,0 +1,167 @@
+import { useEffect, useRef, useState } from 'react'
+import { person } from '../data/profile'
+import Detail from './Detail'
+import { entries, paintCovers, type Group } from './entries'
+import { createSpiral } from './spiral'
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const sections: [Group, string][] = [
+  ['projects', 'Projects'],
+  ['experience', 'Experience'],
+  ['about', 'About me'],
+]
+const total = entries.filter((e) => e.group === 'projects').length // projects come first
+const peersBefore = (i: number) => entries.slice(0, i).filter((e) => e.group === entries[i].group).length
+const fromHash = () => entries.findIndex((e) => `#${e.id}` === location.hash)
+
+export default function App() {
+  const [covers, setCovers] = useState<HTMLCanvasElement[] | null>(null)
+  const [urls, setUrls] = useState<string[]>([])
+  const [layout, setLayout] = useState<'spiral' | 'list'>(reduced ? 'list' : 'spiral')
+  const [section, setSection] = useState<Group>(() => entries[fromHash()]?.group ?? 'projects')
+  const view = section === 'projects' ? layout : 'list'
+  const [front, setFront] = useState(0)
+  const [open, setOpen] = useState(fromHash)
+  const [count, setCount] = useState(reduced || location.hash ? 100 : 0)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const spiral = useRef<ReturnType<typeof createSpiral> | null>(null)
+  const loaded = !!covers && count >= 100
+
+  const show = (i: number) => {
+    setOpen(i)
+    history.replaceState(null, '', i < 0 ? location.pathname + location.search : `#${entries[i].id}`)
+  }
+
+  useEffect(() => {
+    let live = true
+    paintCovers().then((c) => {
+      if (!live) return
+      setCovers(c)
+      setUrls(c.map((x) => x.toDataURL('image/jpeg', 0.85)))
+    })
+    const id = window.setInterval(() => setCount((n) => Math.min(100, n + 2)), 30)
+    return () => {
+      live = false
+      window.clearInterval(id)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (view !== 'spiral' || !loaded || !canvas.current) return
+    let made
+    try {
+      // the projects go round twice so the helix never shows a gap
+      const work = covers.slice(0, total)
+      made = createSpiral(canvas.current, { covers: [...work, ...work], reduced, onFront: (i) => setFront(i % total), onPick: (i) => show(i % total) })
+    } catch {
+      // no WebGL: the list shows the same work
+      queueMicrotask(() => setLayout('list'))
+      return
+    }
+    spiral.current = made
+    return () => {
+      made.dispose()
+      spiral.current = null
+    }
+  }, [view, loaded, covers])
+
+  useEffect(() => {
+    spiral.current?.pause(open >= 0)
+    document.body.style.overflow = open >= 0 ? 'hidden' : ''
+  }, [open, loaded, view])
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input, textarea, dialog')) return
+      if (e.key === 'Escape') show(-1)
+      if (open < 0 && (e.key === 'ArrowDown' || e.key === 'ArrowRight')) spiral.current?.step(1)
+      if (open < 0 && (e.key === 'ArrowUp' || e.key === 'ArrowLeft')) spiral.current?.step(-1)
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [open])
+
+  const now = entries[front]
+
+  return (
+    <div className={`reel ${view}`}>
+      <nav>
+        <a className="pill" href="/">
+          3D lab
+        </a>
+        <div className="toggle" role="group" aria-label="Section">
+          {sections.map(([id, label]) => (
+            <button key={id} aria-pressed={section === id} onClick={() => setSection(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <button className="pill solid" onClick={() => show(entries.findIndex((e) => e.id === 'contact'))}>
+          Contact
+        </button>
+      </nav>
+
+      {loaded && view === 'spiral' && (
+        <main className="stage">
+          <h1 aria-label={person.name}>
+            {person.name.split(' ').map((w, i) => (
+              <span key={w} aria-hidden="true">
+                <i style={{ animationDelay: `${0.2 + i * 0.18}s` }}>{w}</i>
+              </span>
+            ))}
+          </h1>
+          <canvas ref={canvas} aria-label="Spiral of work. Use the list view to read it as text." />
+          <p className="who"><strong>{person.name}</strong><br />AI engineer building RAG systems, MCP agents and LLM applications. {person.location}.</p>
+          <p className="cue">Scroll or drag to spin</p>
+          <button className="pill switch" onClick={() => setLayout('list')}>
+            List view
+          </button>
+          <button className="now" onClick={() => show(front)} key={front}>
+            {urls[front] && <img src={urls[front]} alt="" />}
+            <span>
+              <strong>{now.title}</strong>
+              {now.kind}
+            </span>
+            <em>Open</em>
+          </button>
+        </main>
+      )}
+
+      {loaded && view === 'list' && (
+        <main className="index">
+          <header>
+            <h1>{sections.find(([id]) => id === section)![1]}</h1>
+            <p>
+              {person.name}. AI engineer building RAG systems, MCP agents and LLM applications. {person.location}.
+            </p>
+            {section === 'projects' && (
+              <button className="pill" onClick={() => setLayout('spiral')}>
+                Spiral view
+              </button>
+            )}
+          </header>
+          <ul>
+            {entries.map((e, i) => e.group === section && (
+              <li key={e.id} style={{ animationDelay: `${peersBefore(i) * 0.1}s` }}>
+                <button onClick={() => show(i)}>
+                  <span className="frame">{urls[i] && <img src={urls[i]} alt="" />}</span>
+                  <strong>{e.title}</strong>
+                  <span>{e.kind}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </main>
+      )}
+
+      {open >= 0 && <Detail index={open} covers={urls} open={show} close={() => show(-1)} />}
+
+      {!loaded && (
+        <div className="loading" role="status">
+          <span>{person.name}</span>
+          <strong>{count}</strong>
+        </div>
+      )}
+    </div>
+  )
+}
