@@ -253,21 +253,24 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
     const fov = portrait ? 52 : 38
     ;(camera as THREE.PerspectiveCamera).fov = fov // applied by setViewOffset below
     const tan = Math.tan((fov * Math.PI) / 360)
-    const near = Math.max(12, (3.7 * size.height) / (tan * size.width)) // one station across the screen
+    const near = Math.max(12, (4.2 * size.height) / (tan * size.width)) // one station across the screen
     let goal
     if (open) {
       goal = portrait
-        ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 1.9, ox: 0, oy: size.height * 0.29 }
+        ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 2.3, ox: 0, oy: size.height * 0.29 }
         : { angle: angleOf(i), radius: RADIUS + 10 * fit, y: 4.4 + 1.4 * (fit - 1), tr: RADIUS, ty: 1.9, ox: panel / 2, oy: narrow ? size.height * 0.25 : 0 }
     } else {
       // the whole disc, inside whatever the text and the dock leave free
       const box = (q: string) => document.querySelector(q)?.getBoundingClientRect()
       const dock = box('nav')
-      const small = narrow || size.height <= 500
-      const left = small ? 0 : (box('.side')?.right ?? 0)
-      const top = small ? (box('.intro')?.bottom ?? 0) : 0
-      const bottom = small && dock?.height ? size.height - dock.top : 0
-      const tilt = portrait ? 1.1 : 0.47 // look down more steeply on an upright screen
+      const short = size.height <= 500
+      const beside = !narrow || (short && !portrait) // text in a column left of the disc, not above it
+      const left = beside ? (box('.side')?.right ?? 0) : 0
+      const top = beside ? 0 : (box('.intro')?.bottom ?? 0)
+      const bottom = (narrow || short) && dock?.height ? size.height - dock.top : 0
+      // an upright screen looks down steeply, and flatter when little height is left
+      const room = (0.85 * (size.height - top - bottom)) / size.width
+      const tilt = portrait ? Math.asin(Math.min(0.89, Math.max(0.48, room))) : 0.47
       const across = (19.6 * (portrait ? 1.06 : 1.14) * size.height) / (tan * (size.width - left))
       const down = (19.6 * 1.25 * Math.sin(tilt) * size.height) / (tan * (size.height - top - bottom))
       const distance = Math.max(across, down)
@@ -326,7 +329,7 @@ function Sign({ text, color, hot, mode }: { text: string; color: string; hot: bo
 }
 
 /** Grows out of the floor when the visitor enters, and lifts when pointed at. */
-function Stop({ index, hot, reduced, children }: { index: number; hot: boolean; reduced: boolean; children: ReactNode }) {
+function Stop({ index, hot, overview, reduced, children }: { index: number; hot: boolean; overview: boolean; reduced: boolean; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null)
   const since = useRef(0)
   useFrame(({ size }, dt) => {
@@ -337,7 +340,7 @@ function Stop({ index, hot, reduced, children }: { index: number; hot: boolean; 
     // overshoot a little, then settle
     const grow = u === 0 ? 0.001 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2
     // bigger objects on an upright phone, where the disc is only as wide as the screen
-    g.scale.setScalar(grow * (size.width < 900 && size.height > size.width ? 1.5 : 1))
+    g.scale.setScalar(grow * (overview && size.width < 900 && size.height > size.width ? 1.5 : 1))
     g.position.y += ((hot && !reduced ? 0.22 : 0) - g.position.y) * 0.12
   })
   return (
@@ -411,7 +414,7 @@ function World(props: Props) {
                 <ringGeometry args={[2.5, 2.58, 6]} />
                 <meshBasicMaterial color={neon(s.color, hot ? 2.6 : 1.4)} toneMapped={false} />
               </mesh>
-              <Stop index={i} hot={hot} reduced={reduced}>
+              <Stop index={i} hot={hot} overview={!active} reduced={reduced}>
                 <Prop still={reduced} />
                 <Sign text={s.sign} color={s.color} hot={hot} mode={!active ? 'all' : active === s.id ? 'mine' : 'other'} />
               </Stop>
