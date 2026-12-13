@@ -152,22 +152,18 @@ dialog .pill { color: #fff; }
 .stats li { padding: 1.2rem 0; color: var(--grey); font-size: 0.95rem; }
 .stats strong { display: block; color: var(--white); font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.1; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; }
-.tiles section { display: flex; flex-direction: column; background: var(--c); color: #0b0b0c; border-radius: 20px; padding: 1.4rem; }
-.tiles section:first-child { color: #fff; }
-.tiles h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; }
-.tiles p { font-weight: 500; }
-.tiles .proof { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: auto 0 0; }
-.proof button { background: #0b0b0c; color: #fff; border: 0; border-radius: 99px; padding: 0.45rem 0.9rem; font-size: 0.9rem; font-weight: 600; text-align: left; }
-
 .rows li { display: grid; grid-template-columns: 1fr 2fr; gap: 0.3rem 2rem; border-top: 1px solid var(--line); padding: 1rem 0; }
 .rows strong { font-weight: 700; }
 .rows span { color: var(--grey); }
 
 .tools section { border-top: 1px solid var(--line); padding: 1.2rem 0; }
 .tools h3 { font-size: 1rem; color: var(--grey); margin-bottom: 0.8rem; }
-.page .tools ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; }
-.tools li { display: flex; align-items: center; gap: 0.6rem; background: var(--white); color: #0b0b0c; border-radius: 14px; padding: 0.65rem 0.8rem; font-weight: 600; font-size: 0.92rem; line-height: 1.2; }
+/* each group drifts sideways for ever, and stops under a finger or pointer */
+.belt { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.page .belt ul { flex: none; display: flex; justify-content: space-around; min-width: 100%; gap: 0.6rem; padding-right: 0.6rem; animation: drift var(--secs) linear infinite var(--way); }
+.belt:hover ul, .belt:active ul { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-100%); } }
+.tools li { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 0.6rem; background: var(--white); color: #0b0b0c; border-radius: 14px; padding: 0.65rem 0.8rem; font-weight: 600; font-size: 0.92rem; line-height: 1.2; }
 .tools svg, .tools b { flex: none; width: 1.6rem; height: 1.6rem; }
 .tools b { display: grid; place-items: center; border-radius: 6px; background: #0b0b0c; color: #fff; font-size: 0.72rem; }
 
@@ -271,6 +267,8 @@ dialog .pill { color: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .drawing path { stroke-dashoffset: 0; opacity: 1; }
   .deck i { rotate: var(--turn); }
+  .belt ul[aria-hidden] { display: none !important; }
+  .page .belt ul { flex-wrap: wrap; justify-content: flex-start; }
 }
 
 /* pages still scroll; the bar itself is never drawn, so it cannot cut into the layout */

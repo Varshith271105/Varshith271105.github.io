@@ -1,5 +1,5 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { facts, person, projects } from '../data/profile'
+import { facts, person } from '../data/profile'
 import { setHash } from '../shared/history'
 import Panel from './Panel'
 import type { Rig } from './Lab'
@@ -158,7 +158,7 @@ export default function App() {
               <p>{person.about}</p>
               {/* small screens have no room for the "Now" card, so its numbers go here */}
               <p className="key">
-                {[`${projects.length} projects`, facts.leetcode && `LeetCode ${facts.leetcode}`, facts.cgpa && `CGPA ${facts.cgpa}`].filter(Boolean).join(' · ')}
+                {[facts.mentored && `${facts.mentored} students mentored`, facts.leetcode && `LeetCode ${facts.leetcode}`, facts.cgpa && `CGPA ${facts.cgpa}`].filter(Boolean).join(' · ')}
               </p>
               <p className="hint">Drag to look around. Select an object or a name to go there.</p>
               {!ready && <p role="status">Powering up the lab…</p>}
@@ -198,8 +198,8 @@ export default function App() {
               </div>
             )}
             <div>
-              <dt>Projects</dt>
-              <dd>{projects.length}</dd>
+              <dt>Mentored</dt>
+              <dd>{facts.mentored}</dd>
             </div>
             {facts.leetcode && (
               <div>

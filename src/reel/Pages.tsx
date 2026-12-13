@@ -1,5 +1,5 @@
 import { siCplusplus, siCss, siDocker, siFastapi, siFlask, siGit, siHtml5, siJavascript, siModelcontextprotocol, siMongodb, siMysql, siOpenjdk, siPostgresql, siPython, siPytorch, siQdrant, siReact, siSqlite, siTensorflow } from 'simple-icons'
-import { achievements, builds, education, experience, facts, moreProjects, person, projects, skillGroups } from '../data/profile'
+import { achievements, education, experience, facts, moreProjects, person, skillGroups } from '../data/profile'
 
 const colors = ['#7a4dff', '#ff5a2c', '#00d1c1', '#ffb000']
 
@@ -93,15 +93,15 @@ export function Experience() {
   )
 }
 
-export function About({ contact, open }: { contact: () => void; open: (slug: string) => void }) {
+export function About({ contact }: { contact: () => void }) {
   const numbers = [
     [facts.cgpa, 'CGPA out of 10'],
     [facts.leetcode, 'LeetCode problems'],
-    [projects.length, 'projects built'],
+    [facts.mentored, 'students mentored'],
   ].filter(([v]) => v)
   return (
     <main className="page">
-      <h1>Software engineer who builds AI products</h1>
+      <h1>I take AI from a model to a product</h1>
       <p className="intro">{person.about}</p>
       <p className="actions">
         <button className="pill solid" onClick={contact}>
@@ -123,35 +123,21 @@ export function About({ contact, open }: { contact: () => void; open: (slug: str
         ))}
       </ul>
 
-      <h2>What I build</h2>
-      <div className="tiles">
-        {builds.map((b, i) => (
-          <section key={b.title} style={{ '--c': colors[i % colors.length] } as React.CSSProperties}>
-            <h3>{b.title}</h3>
-            <p>{b.text}</p>
-            <p className="proof">
-              {projects
-                .filter((p) => b.slugs.includes(p.slug))
-                .map((p) => (
-                  <button key={p.slug} onClick={() => open(p.slug)}>
-                    See {p.name}
-                  </button>
-                ))}
-            </p>
-          </section>
-        ))}
-      </div>
-
       <h2>Tools I use</h2>
       <div className="tools">
-        {skillGroups.map((g) => (
+        {skillGroups.map((g, i) => (
           <section key={g.id}>
             <h3>{g.title}</h3>
-            <ul>
-              {g.skills.map((x) => (
-                <Tool key={x.name} name={x.name} />
+            {/* the list is drawn twice so the loop has no seam; the copy is decoration */}
+            <div className="belt" style={{ '--secs': `${g.skills.length * 4}s`, '--way': i % 2 ? 'reverse' : 'normal' } as React.CSSProperties}>
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy || undefined}>
+                  {g.skills.map((x) => (
+                    <Tool key={x.name} name={x.name} />
+                  ))}
+                </ul>
               ))}
-            </ul>
+            </div>
           </section>
         ))}
       </div>

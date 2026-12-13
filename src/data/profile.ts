@@ -8,7 +8,7 @@ export const person = {
   email: 'varshu271105@gmail.com',
   location: 'Hyderabad, India',
   about:
-    'I write the software around AI models: backends, agent tools and apps people can use. AI Intern at Aiden AI and computer science student at KMIT, Hyderabad.',
+    'AI Intern at Aiden AI, building the RAG and agent backend. I led a resume platform to a BITS Pilani hackathon final, shipped an offline money app for Android and co-wrote a bioRxiv preprint. Computer science at KMIT, Hyderabad.',
   github: 'https://github.com/Varshith271105',
   linkedin: 'https://www.linkedin.com/in/kvarshithreddy2711',
   preprint: 'https://www.biorxiv.org/cgi/content/short/2026.02.05.703948v1',
@@ -251,14 +251,6 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
-/** What I build, each backed by projects on this site. */
-export const builds = [
-  { title: 'AI backends', text: 'APIs that put language models to work: retrieval, agents, tools.', slugs: ['cvcraft'] },
-  { title: 'Web apps', text: 'React front ends on Node and Python services.', slugs: ['medical-annotation', 'sketch-to-jewelry'] },
-  { title: 'Android apps', text: 'Offline first. No account, no internet permission.', slugs: ['nidhi'] },
-  { title: 'ML models', text: 'Diffusion and transformer models, trained and evaluated.', slugs: ['macro-equi-diff'] },
-]
-
 /** Smaller work, listed after the five main projects. Descriptions follow each repository. */
 export const moreProjects: { name: string; text: string; stack: string; href: string; live?: string }[] = [
   { name: 'Prove', text: 'Turns research notes and results into a reviewed LaTeX paper with a bibliography. Builds on google-research/paper-orchestra.', stack: 'Python · TypeScript · Redis', href: 'https://github.com/Varshith271105/prove' },
@@ -364,14 +356,17 @@ export const achievements: { title: string; where: string; note: string; kind: s
     href: person.preprint,
   },
   {
-    title: '750+ problems solved',
+    title: '850+ problems solved',
     where: 'LeetCode',
+    href: 'https://leetcode.com/u/K_Varshith_Reddy/',
+    image: '/awards/leetcode.webp',
     note: 'Data structures and algorithms practice.',
     kind: 'Milestone',
   },
   {
     title: 'Technical Trainer',
     where: 'K-Hub',
+    image: '/awards/trainer.webp',
     note: 'Mentored 50+ students in AI for drug discovery and generative AI.',
     kind: 'Teaching',
   },
@@ -424,5 +419,6 @@ export const facts = {
   // any of these can be missing after an edit, so callers must cope with undefined
   job: experience.at(0), // newest first
   cgpa: education.at(0)?.score.match(/[\d.]+/)?.[0],
+  mentored: achievements.find((a) => a.where === 'K-Hub')?.note.match(/\d+\+/)?.[0],
   leetcode: achievements.find((a) => a.where === 'LeetCode')?.title.match(/\d[\d,]*\+?/)?.[0],
 }
