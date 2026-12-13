@@ -18,9 +18,9 @@ npm run preview
 
 ## Deploy
 
-`dist/` is fully static. On Vercel or Netlify: build command `npm run build`, output directory `dist`.
-On Vercel the link preview image gets the live domain automatically. On another host, change `/og.png`
-in `index.html` to the full address.
+Every push to `main` builds and publishes to GitHub Pages (`.github/workflows/deploy.yml`), at
+https://varshith271105.github.io. The link preview image address in `index.html` is written in full,
+so change it there if the domain changes.
 
 ## Where things live
 
