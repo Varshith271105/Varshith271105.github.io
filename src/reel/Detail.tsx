@@ -73,13 +73,6 @@ function ProjectBody({ p }: { p: Project }) {
   const gallery = p.shots?.slice(1) ?? []
   return (
     <>
-      <Facts
-        items={[
-          ['Kind', p.tag],
-          ['When', p.period],
-          ['Built with', p.stack.join(', ')],
-        ]}
-      />
       <div className="numbers">
         {p.outcomes.map((o) => (
           <p key={o.label}>
@@ -88,27 +81,6 @@ function ProjectBody({ p }: { p: Project }) {
             <span>{o.note}</span>
           </p>
         ))}
-      </div>
-      <div className="story">
-        <Block title="The problem">
-          <p className="large">{p.problem}</p>
-        </Block>
-        <Block title="What I did">
-          <List items={p.contribution} />
-        </Block>
-        <Block title="How it works" wide>
-          <ol className="steps">
-            {p.architecture.map((x, i) => (
-              <li key={x}>
-                <b>{i + 1}</b>
-                {x}
-              </li>
-            ))}
-          </ol>
-        </Block>
-        <Block title="What it does" wide>
-          <List items={p.features} />
-        </Block>
       </div>
       {gallery.length > 0 && (
         <div className="gallery">
@@ -130,6 +102,37 @@ function ProjectBody({ p }: { p: Project }) {
           </dialog>
         </div>
       )}
+      <details className="more">
+        <summary>Read more</summary>
+      <div className="story">
+        <Block title="The problem">
+          <p className="large">{p.problem}</p>
+        </Block>
+        <Block title="What I did">
+          <List items={p.contribution} />
+        </Block>
+        <Block title="How it works" wide>
+          <ol className="steps">
+            {p.architecture.map((x, i) => (
+              <li key={x}>
+                <b>{i + 1}</b>
+                {x}
+              </li>
+            ))}
+          </ol>
+        </Block>
+        <Block title="What it does" wide>
+          <List items={p.features} />
+        </Block>
+      </div>
+      <Facts
+        items={[
+          ['Kind', p.tag],
+          ['When', p.period],
+          ['Built with', p.stack.join(', ')],
+        ]}
+      />
+      </details>
     </>
   )
 }
@@ -269,7 +272,7 @@ function Body({ id }: { id: string }) {
 
 function lead(e: Entry) {
   const project = projects.find((p) => p.slug === e.id)
-  if (project) return project.overview
+  if (project) return project.overview.split(/(?<=\.)\s/)[0]
   return jobOf(e.id)?.summary ?? e.note
 }
 

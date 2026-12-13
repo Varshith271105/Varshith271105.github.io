@@ -102,9 +102,9 @@ function Contact() {
   )
 }
 
-export default function Panel({ station, go, reduced }: { station: Station; go: (id: StationId) => void; reduced: boolean }) {
+export default function Panel({ station, go }: { station: Station; go: (id: StationId) => void }) {
   const project = projects.find((p) => p.slug === station.slug)
-  if (project) return <Project key={project.slug} p={project} reduced={reduced} />
+  if (project) return <Project key={project.slug} p={project} />
   if (station.id === 'skills') return <Skills go={go} />
   if (station.id === 'contact') return <Contact />
   if (station.id === 'experience')

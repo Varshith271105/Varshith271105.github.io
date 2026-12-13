@@ -1,23 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Project as P } from '../data/profile'
 
-export default function Project({ p, reduced }: { p: P; reduced: boolean }) {
+export default function Project({ p }: { p: P }) {
   const [shot, setShot] = useState(0)
-  const [step, setStep] = useState(-1)
-  const [running, setRunning] = useState(false)
   const zoom = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    if (!running) return
-    const id = window.setTimeout(
-      () => {
-        if (step >= p.architecture.length - 1) setRunning(false)
-        else setStep(step + 1)
-      },
-      reduced ? 1200 : 700,
-    )
-    return () => window.clearTimeout(id)
-  }, [running, step, p.architecture.length, reduced])
 
   return (
     <article id={`p-${p.slug}`} className="project">
@@ -53,66 +39,7 @@ export default function Project({ p, reduced }: { p: P; reduced: boolean }) {
         ))}
       </dl>
 
-      <div className="cols">
-        <div>
-          <h4>The problem</h4>
-          <p>{p.problem}</p>
-          <h4>The solution</h4>
-          <p>{p.overview}</p>
-          <h4>Built with</h4>
-          <ul className="chips">
-            {p.stack.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h4>My part</h4>
-          <ul>
-            {p.contribution.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          <h4>Features</h4>
-          <ul>
-            {p.features.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="pipeline">
-        <div className="pipeline-head">
-          <h4>How data moves</h4>
-          <button
-            className="btn ghost small"
-            onClick={() => {
-              setStep(0)
-              setRunning(true)
-            }}
-          >
-            {running ? 'Running…' : 'Run the pipeline'}
-          </button>
-        </div>
-        <ol>
-          {p.architecture.map((a, i) => (
-            <li key={a}>
-              <button
-                aria-pressed={step === i}
-                data-done={step >= i}
-                onClick={() => {
-                  setRunning(false)
-                  setStep(i)
-                }}
-              >
-                <span>Step {i + 1}</span>
-                {a}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <p className="lead">{p.overview.split(/(?<=\.)\s/)[0]}</p>
 
       {!!p.shots?.length && (
         <div className="gallery">
@@ -135,6 +62,35 @@ export default function Project({ p, reduced }: { p: P; reduced: boolean }) {
           </dialog>
         </div>
       )}
+      <details className="more">
+        <summary>Read more</summary>
+        <h4>The problem</h4>
+        <p>{p.problem}</p>
+        <h4>My part</h4>
+        <ul>
+          {p.contribution.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <h4>How it works</h4>
+        <ol>
+          {p.architecture.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ol>
+        <h4>Features</h4>
+        <ul>
+          {p.features.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <h4>Built with</h4>
+        <ul className="chips">
+          {p.stack.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </details>
     </article>
   )
 }

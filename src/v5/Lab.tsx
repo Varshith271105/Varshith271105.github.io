@@ -252,23 +252,26 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
     const portrait = narrow && size.height > size.width
     const fov = portrait ? 52 : 38
     ;(camera as THREE.PerspectiveCamera).fov = fov // applied by setViewOffset below
-    const half = Math.tan((fov * Math.PI) / 360) * (size.width / size.height)
-    const far = 20 / half // the whole disc across the screen
-    const near = Math.max(12, 3.7 / half) // one station across the screen
-    const upright = open
-      ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 1.9, ox: 0, oy: size.height * 0.29 }
-      : { angle: state.orbit, radius: far * 0.66, y: far * 0.75 + state.lift, tr: 0, ty: 0.4, ox: 0, oy: -size.height * 0.02 }
-    const wide = open
-      ? { angle: angleOf(i), radius: RADIUS + 10 * fit, y: 4.4 + 1.4 * (fit - 1), tr: RADIUS, ty: 1.9, ox: panel / 2, oy: narrow ? size.height * 0.25 : 0 }
-      : state.entered
-        ? { angle: state.orbit, radius: (narrow ? 34 : 41) * Math.min(fit, narrow ? 1.5 : 2.1), y: ((narrow ? 17 : 21) + state.lift) * Math.min(fit, narrow ? 1.5 : 1.8), tr: 0, ty: 0.4, ox: narrow ? 0 : -Math.min(size.width * 0.16, 270), oy: narrow ? -size.height * 0.17 : 0 }
-        : { angle: -1.4, radius: 58, y: 40, tr: 0, ty: 1, ox: 0, oy: 0 }
-    const goal = portrait && (open || state.entered) ? upright : wide
-    if (narrow && !portrait && !open && state.entered) {
-      // a phone on its side: step back so the disc clears the text and the dock
-      goal.radius *= 1.75
-      goal.y *= 1.75
-      goal.oy = -size.height * 0.04
+    const tan = Math.tan((fov * Math.PI) / 360)
+    const near = Math.max(12, (3.7 * size.height) / (tan * size.width)) // one station across the screen
+    let goal = { angle: -1.4, radius: 58, y: 40, tr: 0, ty: 1, ox: 0, oy: 0 }
+    if (open) {
+      goal = portrait
+        ? { angle: angleOf(i), radius: RADIUS + near * 0.93, y: 1.9 + near * 0.24, tr: RADIUS, ty: 1.9, ox: 0, oy: size.height * 0.29 }
+        : { angle: angleOf(i), radius: RADIUS + 10 * fit, y: 4.4 + 1.4 * (fit - 1), tr: RADIUS, ty: 1.9, ox: panel / 2, oy: narrow ? size.height * 0.25 : 0 }
+    } else if (state.entered) {
+      // the whole disc, inside whatever the text and the dock leave free
+      const box = (q: string) => document.querySelector(q)?.getBoundingClientRect()
+      const dock = box('nav')
+      const small = narrow || size.height <= 500
+      const left = small ? 0 : (box('.side')?.right ?? 0)
+      const top = small ? (box('.intro')?.bottom ?? 0) : 0
+      const bottom = small && dock?.height ? size.height - dock.top : 0
+      const tilt = portrait ? 1.1 : 0.47 // look down more steeply on an upright screen
+      const across = (19.6 * (portrait ? 1.06 : 1.14) * size.height) / (tan * (size.width - left))
+      const down = (19.6 * 1.25 * Math.sin(tilt) * size.height) / (tan * (size.height - top - bottom))
+      const distance = Math.max(across, down)
+      goal = { angle: state.orbit, radius: distance * Math.cos(tilt), y: distance * Math.sin(tilt) + state.lift, tr: 0, ty: 0.4, ox: -left / 2, oy: (bottom - top) / 2 }
     }
     const k = reduced ? 1 : 1 - Math.exp(-dt * 2.4)
     c.angle += Math.atan2(Math.sin(goal.angle - c.angle), Math.cos(goal.angle - c.angle)) * k
@@ -288,11 +291,13 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
       const el = labels.current?.get(s.id)
       if (!el) return
       p.copy(spot(angleOf(n), RADIUS + 2.7, 0.2)).project(camera)
-      const x = ((p.x + 1) / 2) * size.width
+      const edge = el.offsetWidth / 2 + 3
+      const x = Math.max(edge, Math.min(size.width - edge, ((p.x + 1) / 2) * size.width))
       const y = ((1 - p.y) / 2) * size.height
       const near = camera.position.distanceTo(spot(angleOf(n), RADIUS, 2))
-      const show = !open && state.entered && p.z < 1
-      el.style.transform = `translate(-50%,-50%) translate(${x}px, ${y}px) scale(${Math.max(0.72, Math.min(1.05, 30 / near))})`
+      // a sideways phone has no room for them; the dock names every station
+      const show = !open && state.entered && p.z < 1 && size.height > 500
+      el.style.transform = `translate(-50%,-50%) translate(${x}px, ${y}px) scale(${narrow ? 1 : Math.max(0.72, Math.min(1.05, 30 / near))})`
       el.style.zIndex = String(Math.round(1000 - near * 10))
       el.style.visibility = show ? 'visible' : 'hidden'
     })
@@ -304,9 +309,10 @@ function CameraRig({ active, rig, labels, reduced }: Omit<Props, 'onPick'>) {
 function Sign({ text, color, hot, mode }: { text: string; color: string; hot: boolean; mode: 'all' | 'mine' | 'other' }) {
   const ref = useRef<THREE.Mesh>(null)
   const parent = useMemo(() => new THREE.Quaternion(), [])
-  useFrame(({ camera }) => {
+  useFrame(({ camera, size }) => {
     const m = ref.current
     if (!m?.parent) return
+    m.visible = mode !== 'all' || size.width >= 900 || size.width > size.height
     const paint = m.material as THREE.MeshBasicMaterial
     paint.opacity += ((mode === 'other' ? 0.12 : 1) - paint.opacity) * 0.08
     m.quaternion.copy(m.parent.getWorldQuaternion(parent).invert()).multiply(camera.quaternion)
@@ -323,14 +329,15 @@ function Sign({ text, color, hot, mode }: { text: string; color: string; hot: bo
 function Stop({ index, hot, entered, reduced, children }: { index: number; hot: boolean; entered: Props['rig']; reduced: boolean; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null)
   const since = useRef(0)
-  useFrame((_, dt) => {
+  useFrame(({ size }, dt) => {
     const g = ref.current
     if (!g) return
     if (entered.current!.entered) since.current += Math.min(dt, 0.05)
     const u = reduced ? 1 : Math.min(1, Math.max(0, (since.current - 0.25 - index * 0.14) / 0.7))
     // overshoot a little, then settle
     const grow = u === 0 ? 0.001 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2
-    g.scale.setScalar(grow)
+    // bigger objects on an upright phone, where the disc is only as wide as the screen
+    g.scale.setScalar(grow * (size.width < 900 && size.height > size.width ? 1.5 : 1))
     g.position.y += ((hot && !reduced ? 0.22 : 0) - g.position.y) * 0.12
   })
   return (

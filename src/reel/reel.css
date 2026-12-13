@@ -113,6 +113,10 @@ nav > :last-child { justify-self: end; }
 .steps b { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); color: var(--on); }
 .steps.tall li { flex-basis: 22rem; align-items: flex-start; }
 
+.more { margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+.more summary { cursor: pointer; padding: 1.2rem 0; font-size: 1.3rem; font-weight: 500; }
+.more .facts { margin: clamp(2rem, 5vw, 4rem) 0 0; }
+
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); }
 .gallery button { display: grid; place-items: center; border: 0; border-radius: 18px; padding: clamp(1rem, 4vw, 3rem); background: color-mix(in srgb, var(--c) 18%, #ecece8); cursor: zoom-in; }
 .gallery button:nth-of-type(even) { margin-top: 3rem; margin-bottom: -3rem; }
@@ -176,6 +180,9 @@ dialog .pill { color: #fff; }
   .hero, .hero.experience, .hero.about { min-height: 0; padding: 4.5rem 0.6rem 1.5rem; }
   .hero .screen { max-height: none; }
   .diagram { padding: 0.4rem; overflow: visible; }
+  .numbers { gap: 1.2rem 2rem; }
+  .numbers p { flex: 1 1 8rem; }
+  .numbers strong { font-size: 2.4rem; margin-bottom: 0.3rem; }
   .diagram img { min-width: 0; }
   .stage h1 { font-size: 19vw; color: #3b3b44; justify-content: flex-end; padding-bottom: 9.5rem; }
   .paper > header, .facts, .story, .gallery, .timeline li, .form { grid-template-columns: minmax(0, 1fr); }

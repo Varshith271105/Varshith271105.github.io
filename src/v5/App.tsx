@@ -229,7 +229,7 @@ export default function App() {
             </span>
           </div>
           <div className="panel-body" key={station.id} style={{ '--c': station.color } as React.CSSProperties}>
-            <Panel station={station} go={go} reduced={reduced} />
+            <Panel station={station} go={go} />
           </div>
         </aside>
       )}
